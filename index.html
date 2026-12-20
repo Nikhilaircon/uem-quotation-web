@@ -70,6 +70,11 @@ details.card[open] summary{margin-bottom:12px}
 #gate .gbox{background:#fff;border-radius:16px;padding:24px 20px;width:100%;max-width:420px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 #gate .gl{display:flex;align-items:center;gap:12px;margin-bottom:18px}#gate .gl svg{width:52px;height:52px;flex:none}
 #gate h1{margin:0;font:800 20px/1.15 MS,sans-serif;color:var(--navy)}#gate small{display:block;font:600 11px UI;letter-spacing:3px;color:var(--red);margin-top:4px}
+#pick{position:fixed;inset:0;z-index:15;background:rgba(15,30,60,.72);display:grid;place-items:center;padding:20px}
+#pick[hidden]{display:none}
+#pick .pbox{background:#fff;border-radius:16px;padding:22px 18px;width:100%;max-width:400px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#pick h2{margin:0 0 4px;font:800 20px/1.2 MS,sans-serif;color:var(--navy)}#pick p{margin:0 0 16px;color:var(--mute);font-size:15px}
+#pick button{display:block;width:100%;min-height:58px;margin-top:10px;font-size:17px;text-align:left;padding:0 18px}#pick button small{display:block;font:500 13px UI;color:var(--mute)}
 #gate label{margin-bottom:12px}#gate button{width:100%;margin-top:6px}#gate p{font-size:15px}
 .locked .wrap,.locked .bar,.locked header{display:none!important}
 .ty-i .qonly,.ty-m .qonly,.ty-q .ionly,.ty-m .ionly,.ty-q .monly,.ty-i .monly,.nogst .gonly,.ty-m .gonly,.ty-m .nom{display:none!important}
@@ -79,6 +84,8 @@ details.card[open] summary{margin-bottom:12px}
 </style>
 </head>
 <body>
+<div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pickH"><div class="pbox"><h2 id="pickH">What are you making?</h2><p>Choose one to start.</p>
+<button type="button" data-pk="q">Quotation<small>Price offer to a customer</small></button><button type="button" data-pk="i">Invoice<small>Bill for work done</small></button><button type="button" data-pk="m">Material list<small>Order to a supplier</small></button></div></div>
 <div id="gate" hidden><div class="gbox"><div class="gl" id="glogo"></div><div id="gbody"></div></div></div>
 <header>
 <svg viewBox="0 0 180 180" aria-hidden="true" id="hlogo"></svg>
@@ -507,8 +514,14 @@ $('saved').addEventListener('click', e => {
   if (v) convert('i', SAVED[+v.dataset.inv].q);
   if (r && confirm(`Delete ${SAVED[+r.dataset.rm].q.no}?`)) { const [gone] = SAVED.splice(+r.dataset.rm, 1); store(); savedList(); cloud.remove(gone.q); }
 });
-$('newQ').onclick = () => { const w = Q.type === 'i' ? 'invoice' : 'quotation';
-  if (hasContent() && !confirm(`Start a new ${w}? The current one stays in Saved.`)) return; convert(Q.type, null); };
+/* ask what is being made, so a quotation is never typed into an invoice or material list by mistake */
+function pick() { document.activeElement?.blur?.(); $('pick').hidden = false; }
+$('pick').onclick = e => { const b = e.target.closest('[data-pk]'); if (!b) return; $('pick').hidden = true;
+  const t = b.dataset.pk;
+  if (t !== Q.type || hasContent()) convert(t, null);
+  window.scrollTo({top: 0}); };
+$('newQ').onclick = () => { const w = {q: 'quotation', i: 'invoice', m: 'material list'}[Q.type];
+  if (hasContent() && !confirm(`Start a new document? This ${w} stays in Saved.`)) return; if (hasContent()) saveCurrent(); pick(); };
 
 let DL = null;
 (async () => { try { DL = window.claude?.use ? await window.claude.use('downloads') : null; } catch { DL = null; } })();
@@ -667,6 +680,7 @@ async function cloudStart() {
   if (hasContent()) { const was = Q; convert(was.type, null);
     say(`New ${{q: 'quotation', i: 'invoice', m: 'material list'}[Q.type] || 'quotation'} ${Q.no}. Your last one, ${was.no}${String(was.to || '').trim() ? ' for ' + was.to : ''}, is in Saved.`); }
   else fill();
+  pick();
   cloudStart();
   await wait();
   MD = new window.jspdf.jsPDF({unit: 'mm', format: 'a4'}); addFonts(MD);
