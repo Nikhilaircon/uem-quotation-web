@@ -66,6 +66,16 @@ details.card[open] summary{margin-bottom:12px}
 .seg.sm button{min-height:36px;font-size:14px}
 .bd{display:inline-block;font:700 11px UI;letter-spacing:1px;padding:1px 6px;border-radius:5px;margin-right:4px;vertical-align:1px;color:#fff;background:var(--navy)}.bd.i{background:#1f8a3b}
 .note{margin:8px 0 0;font-size:14px}
+.lsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.lsum div{border-radius:10px;padding:8px 10px;color:#fff;font-size:12px;font-weight:600;letter-spacing:.5px}.lsum b{display:block;font:700 15px UI;letter-spacing:0;margin-top:2px;overflow-wrap:anywhere}
+.lsum .lb{background:var(--navy)}.lsum .lr{background:#1f8a3b}.lsum .ld{background:var(--red)}.lsum .la{background:#1565c0}
+.lc{display:block;width:100%;text-align:left;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:9px;padding:8px 12px;min-height:0;font:500 14px UI;color:var(--ink);background:#fff}
+.lc.z{border-left-color:#1f8a3b}.lc.a{border-left-color:#1565c0}.lc b{font-size:15px;color:var(--navy)}.lc .lcr{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:3px}
+.cr{color:var(--red);font-weight:700}.cg{color:#1f8a3b;font-weight:700}.cb{color:#1565c0;font-weight:700}
+.lt2{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}.lt2 th{background:var(--navy);color:#fff;font-weight:600;padding:6px 5px;text-align:left}.lt2 td{padding:6px 5px;border-bottom:1px solid var(--line);vertical-align:top}.lt2 .n{text-align:right;white-space:nowrap}.lt2 tr.pay td{background:#eef8f0}.lt2 tr.inv td{background:#fdf0f0}.lt2 tr.op td{background:#fff7e0}
+.lt2 button.x{min-height:28px;padding:0 6px;font-size:13px}
+.lform{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:12px;background:#fbfcfd}
+
 #gate{position:fixed;inset:0;z-index:20;background:var(--navy);display:grid;place-items:center;padding:20px;overflow:auto}
 #gate .gbox{background:#fff;border-radius:16px;padding:24px 20px;width:100%;max-width:420px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 #gate .gl{display:flex;align-items:center;gap:12px;margin-bottom:18px}#gate .gl svg{width:52px;height:52px;flex:none}
@@ -85,7 +95,7 @@ details.card[open] summary{margin-bottom:12px}
 </head>
 <body>
 <div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pickH"><div class="pbox"><h2 id="pickH">What are you making?</h2><p>Choose one to start.</p>
-<button type="button" data-pk="q">Quotation<small>Price offer to a customer</small></button><button type="button" data-pk="i">Invoice<small>Bill for work done</small></button><button type="button" data-pk="m">Material list<small>Order to a supplier</small></button></div></div>
+<button type="button" data-pk="q">Quotation<small>Price offer to a customer</small></button><button type="button" data-pk="i">Invoice<small>Bill for work done</small></button><button type="button" data-pk="m">Material list<small>Order to a supplier</small></button><button type="button" data-pk="l" style="border-left:6px solid #1f8a3b">Ledger<small>Payments received &amp; balance to collect</small></button></div></div>
 <div id="gate" hidden><div class="gbox"><div class="gl" id="glogo"></div><div id="gbody"></div></div></div>
 <header>
 <svg viewBox="0 0 180 180" aria-hidden="true" id="hlogo"></svg>
@@ -153,6 +163,7 @@ details.card[open] summary{margin-bottom:12px}
     </div>
     <div id="acct2" hidden style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"></div>
   </details>
+  <details class="card" id="ledCard"><summary>Ledger · Payments &amp; balance</summary><div id="ledMain"><div class="lsum" id="ledSum"></div><label style="margin-bottom:10px">Find customer<input id="ledQ" type="search" placeholder="Type a name" autocomplete="off"></label><div class="saved" id="ledList"></div><p class="note" style="color:var(--mute)"><span class="cr">Red</span> = to collect · <span class="cg">Green</span> = settled · <span class="cb">Blue</span> = advance. Invoices add to a customer's balance when their PDF is saved. Tap a customer to add a payment.</p></div><div id="ledOne" hidden></div></details>
   <details class="card" id="savedCard"><summary>Saved documents</summary><div class="seg sm" id="sfSeg" role="group" aria-label="Show"><button type="button" data-sf="a">All</button><button type="button" data-sf="q">Quotations</button><button type="button" data-sf="i">Invoices</button><button type="button" data-sf="m">Materials</button></div><div class="saved" id="saved"></div></details>
 </main>
 <aside class="side"><div class="pv" id="pv" aria-label="Quotation preview"></div></aside>
@@ -500,7 +511,7 @@ $('cust').onchange = e => { const c = customers()[+e.target.value]; if (e.target
 $('to').addEventListener('change', () => { const v = $('to').value.trim().toLowerCase(), c = customers().find(x => x.to.toLowerCase() === v); if (c && !String(Q.addr || '').trim()) useCustomer(c); custList(); });
 let SF = 'a';
 function savedList() {
-  custList();
+  custList(); try { ledger(); } catch {}
   for (const x of $('sfSeg').children) x.setAttribute('aria-pressed', String(x.dataset.sf === SF));
   const rows = SAVED.map((s, i) => [s, i]).filter(([s]) => SF === 'a' || kindOf(s.q.type) === SF);
   $('saved').innerHTML = rows.length ? rows.map(([s, i]) => { const t = kindOf(s.q.type), n = (s.q.items || []).filter(it => String(it.n || '').trim()).length;
@@ -518,6 +529,7 @@ $('saved').addEventListener('click', e => {
 function pick() { document.activeElement?.blur?.(); $('pick').hidden = false; }
 $('pick').onclick = e => { const b = e.target.closest('[data-pk]'); if (!b) return; $('pick').hidden = true;
   const t = b.dataset.pk;
+  if (t === 'l') return openLedger();
   if (t !== Q.type || hasContent()) convert(t, null);
   window.scrollTo({top: 0}); };
 $('newQ').onclick = () => { const w = {q: 'quotation', i: 'invoice', m: 'material list'}[Q.type];
@@ -538,9 +550,9 @@ async function savePdf(blob, name) {
 /* inside the Android app: hand the PDF straight to WhatsApp (native WhatsAppShare plugin) */
 const NATIVE = !!(window.Capacitor?.isNativePlatform?.() && window.Capacitor.nativePromise);
 const b64 = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
-async function nativeSend(blob, save) {
+async function nativeSend(blob, save, name = pdfName()) {
   try {
-    const r = await window.Capacitor.nativePromise('WhatsAppShare', 'sharePdf', {data: await b64(blob), filename: pdfName(), save});
+    const r = await window.Capacitor.nativePromise('WhatsAppShare', 'sharePdf', {data: await b64(blob), filename: name, save});
     say(r?.saved ? 'PDF സേവ് ആയി (Downloads → UEM Quotations). WhatsApp-ൽ chat തിരഞ്ഞെടുത്ത് അയക്കൂ.' : 'WhatsApp-ൽ chat തിരഞ്ഞെടുത്ത് അയക്കൂ.');
   } catch (e) { say('WhatsApp-ലേക്ക് അയക്കാൻ പറ്റിയില്ല: ' + (e?.message || e)); }
 }
@@ -567,10 +579,131 @@ $('share').onclick = async () => {
   say(ok ? `PDF സേവ് ആയി (${name}). WhatsApp-ൽ chat തുറന്ന് 📎 → Document അമർത്തി ഈ PDF തിരഞ്ഞെടുത്ത് അയക്കൂ.` : 'PDF ഡൗൺലോഡ് ചെയ്ത് WhatsApp-ൽ 📎 → Document വഴി അയക്കൂ.');
 };
 
+/* ---------- ledger: invoices billed, payments received, balance to collect, per customer ---------- */
+let PAY = load('uq_pay', () => []), LCUR = '';
+const storePay = () => { try { localStorage.setItem('uq_pay', JSON.stringify(PAY)); } catch {} };
+const ckey = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+const MODES = ['Cash', 'UPI', 'Bank transfer', 'Cheque'];
+function ledgerData() {
+  const m = new Map(), get = (to, k = ckey(to)) => { if (!m.has(k)) m.set(k, {k, name: String(to).trim(), addr: '', wa: '', inv: [], pay: [], billed: 0, got: 0}); return m.get(k); };
+  for (const s of SAVED) { if (kindOf(s.q.type) !== 'i' || !ckey(s.q.to)) continue; const c = get(s.q.to);
+    c.inv.push(s); c.billed = r2(c.billed + (+s.grand || 0)); if (!c.addr && s.q.addr) c.addr = s.q.addr; if (!c.wa && s.q.wa) c.wa = s.q.wa; }
+  for (const p of PAY) { if (!ckey(p.to)) continue; const c = get(p.to); c.pay.push(p);
+    if (p.k === 'open') c.billed = r2(c.billed + num(p.amt)); else c.got = r2(c.got + num(p.amt)); }
+  for (const c of m.values()) c.bal = r2(c.billed - c.got);
+  return [...m.values()].sort((a, b) => b.bal - a.bal || a.name.localeCompare(b.name));
+}
+const rs = n => '₹' + (Number.isInteger(r2(n)) ? r2(n).toLocaleString('en-IN') : r2(n).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2}));
+const tiles = (b, g, d) => `<div class="lb">BILLED<b>${rs(b)}</b></div><div class="lr">RECEIVED<b>${rs(g)}</b></div>${d < 0 ? `<div class="la">ADVANCE<b>${rs(-d)}</b></div>` : `<div class="ld">TO COLLECT<b>${rs(d)}</b></div>`}`;
+const balTxt = b => b > 0 ? `<span class="cr">Due ${money(b)}</span>` : b < 0 ? `<span class="cb">Advance ${money(-b)}</span>` : '<span class="cg">✓ Settled</span>';
+function ledger() {
+  if (!$('ledList')) return;
+  if (LCUR) return ledgerOne();
+  const all = ledgerData(), f = ckey($('ledQ').value), cs = all.filter(c => !f || c.k.includes(f));
+  const sum = (k) => r2(all.reduce((a, c) => a + c[k], 0)), due = r2(all.reduce((a, c) => a + Math.max(0, c.bal), 0));
+  $('ledSum').innerHTML = tiles(sum('billed'), sum('got'), due);
+  $('ledList').innerHTML = cs.length ? cs.map(c => `<button type="button" class="lc ${c.bal > 0 ? '' : c.bal < 0 ? 'a' : 'z'}" data-lc="${esc(c.k)}"><b>${esc(c.name)}</b><span class="lcr"><span>Billed ${money(c.billed)}</span><span class="cg">Received ${money(c.got)}</span>${balTxt(c.bal)}</span></button>`).join('')
+    : `<p style="margin:0;color:var(--mute)">${all.length ? 'No customer with that name.' : 'No invoices yet. Save an invoice PDF and the customer shows here.'}</p>`;
+}
+function rowsOf(c) {
+  const r = [...c.inv.map(s => ({d: s.q.date, t: 'inv', p: `Invoice ${s.q.no}`, dr: +s.grand || 0, cr: 0, at: s.at || 0})),
+    ...c.pay.map(p => p.k === 'open' ? {d: p.date, t: 'op', p: 'Opening balance' + (p.note ? ' · ' + p.note : ''), dr: num(p.amt), cr: 0, id: p.id, at: p.at || 0}
+      : {d: p.date, t: 'pay', p: `Received · ${p.mode || 'Cash'}${p.inv ? ' · for ' + p.inv : ''}${p.note ? ' · ' + p.note : ''}`, dr: 0, cr: num(p.amt), id: p.id, at: p.at || 0})];
+  r.sort((a, b) => String(a.d).localeCompare(String(b.d)) || (a.t === 'pay') - (b.t === 'pay') || a.at - b.at);
+  let bal = 0; for (const x of r) { bal = r2(bal + x.dr - x.cr); x.bal = bal; }
+  return r;
+}
+function ledgerOne() {
+  const c = ledgerData().find(x => x.k === LCUR); if (!c) { LCUR = ''; $('ledOne').hidden = true; $('ledMain').hidden = false; return ledger(); }
+  $('ledMain').hidden = true; $('ledOne').hidden = false;
+  const rows = rowsOf(c), open = c.inv.filter(s => s.q.no).map(s => s.q.no);
+  $('ledOne').innerHTML = `<p style="margin:0 0 10px"><button type="button" class="x" id="lBack" style="color:var(--navy)">← All customers</button></p>
+    <h2 style="margin:0 0 8px">${esc(c.name)}</h2><div class="lsum">${tiles(c.billed, c.got, c.bal)}</div>
+    <div class="lform"><div class="seg sm" id="lKind" role="group" aria-label="Entry"><button type="button" data-lk="pay" aria-pressed="true">Payment received</button><button type="button" data-lk="open" aria-pressed="false">Old balance due</button></div>
+      <div class="g"><label>Date<input id="lDate" type="date" value="${today()}"></label><label>Amount (₹)<input id="lAmt" inputmode="decimal" placeholder="0"></label>
+      <label class="lpay">Mode<select id="lMode">${MODES.map(m => `<option>${m}</option>`).join('')}</select></label>
+      <label class="lpay">For invoice (optional)<select id="lInv"><option value="">—</option>${open.map(n => `<option>${esc(n)}</option>`).join('')}</select></label></div>
+      <label style="margin-top:10px">Note (optional)<input id="lNote" placeholder="e.g. Advance, cheque no. 123456"></label>
+      <button type="button" class="pri" id="lSave" style="width:100%;margin-top:10px">Save payment</button></div>
+    <div style="overflow-x:auto"><table class="lt2"><thead><tr><th>Date · particulars</th><th class="n">Amount</th><th class="n">Balance</th><th></th></tr></thead><tbody>
+    ${rows.length ? rows.map(x => `<tr class="${x.t}"><td><b>${dmy(x.d)}</b><br>${esc(x.p)}</td><td class="n ${x.dr ? 'cr' : 'cg'}">${x.dr ? '+ ' + rs(x.dr) : '− ' + rs(x.cr)}</td><td class="n ${x.bal > 0 ? 'cr' : x.bal < 0 ? 'cb' : 'cg'}">${rs(Math.abs(x.bal))}${x.bal < 0 ? ' adv' : ''}</td><td>${x.id ? `<button type="button" class="x" data-ldel="${esc(x.id)}" aria-label="Delete entry">✕</button>` : ''}</td></tr>`).join('') : '<tr><td colspan="4" style="color:var(--mute)">No entries yet.</td></tr>'}
+    </tbody></table></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><button type="button" class="wa" id="lWa">WhatsApp statement</button><button type="button" class="pri" id="lPdf">Statement PDF</button></div>`;
+  let kind = 'pay';
+  const setKind = k => { kind = k; for (const b of $('lKind').children) b.setAttribute('aria-pressed', String(b.dataset.lk === k));
+    for (const l of $('ledOne').querySelectorAll('.lpay')) l.hidden = k !== 'pay'; $('lSave').textContent = k === 'pay' ? 'Save payment' : 'Save old balance'; };
+  $('lKind').onclick = e => { const b = e.target.closest('[data-lk]'); if (b) setKind(b.dataset.lk); };
+  $('lBack').onclick = () => { LCUR = ''; $('ledOne').hidden = true; $('ledMain').hidden = false; ledger(); $('ledCard').scrollIntoView({block: 'start'}); };
+  $('lSave').onclick = () => {
+    const amt = r2(num($('lAmt').value)); if (!(amt > 0)) { $('lAmt').focus(); return say('Type the amount.'); }
+    const rec = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), k: kind, to: c.name, date: $('lDate').value || today(), amt,
+      mode: kind === 'pay' ? $('lMode').value : '', inv: kind === 'pay' ? $('lInv').value : '', note: $('lNote').value.trim(), at: Date.now(), by: USER?.email || ''};
+    PAY.push(rec); storePay(); if (SB) { PEND.p[rec.id] = {rec}; storePend(); flush(); }
+    ledgerOne(); say(kind === 'pay' ? `Saved ${money(amt)} received from ${c.name}.` : `Saved old balance ${money(amt)} for ${c.name}.`);
+  };
+  $('ledOne').querySelector('tbody').onclick = e => { const d = e.target.closest('[data-ldel]'); if (!d) return;
+    const i = PAY.findIndex(p => p.id === d.dataset.ldel); if (i < 0 || !confirm(`Delete this ${money(num(PAY[i].amt))} entry?`)) return;
+    const [g] = PAY.splice(i, 1); storePay(); if (SB) { PEND.p[g.id] = {del: true}; storePend(); flush(); } ledgerOne(); };
+  const name = () => `Statement_${c.name.replace(/[^\w]+/g, '_').slice(0, 30)}_${today()}.pdf`;
+  const mk = () => { if (!window.jspdf || !MD) { say('Still loading. Try again in a moment.'); return null; } try { return ledgerPdf(c, rowsOf(c)).output('blob'); } catch (e) { say('Could not make the PDF: ' + e.message); return null; } };
+  $('lPdf').onclick = async () => { const b = mk(); if (!b) return; if (NATIVE) return nativeSend(b, true, name()); await savePdf(b, name()); };
+  $('lWa').onclick = async () => { const b = mk(); if (!b) return; if (NATIVE) return nativeSend(b, false, name());
+    const file = new File([b], name(), {type: 'application/pdf'});
+    try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file]}); return say('Pick WhatsApp, then the chat.'); } } catch (e) { if (e?.name === 'AbortError') return say('Sharing cancelled.'); }
+    if (await savePdf(b, name())) say('PDF saved. Attach it in WhatsApp with 📎 → Document.'); };
+}
+function openLedger(k) {
+  $('ledCard').open = true; LCUR = k || ''; if (!k) { $('ledOne').hidden = true; $('ledMain').hidden = false; }
+  ledger(); setTimeout(() => $('ledCard').scrollIntoView({behavior: 'smooth', block: 'start'}), 50);
+}
+$('ledQ').addEventListener('input', ledger);
+$('ledList').onclick = e => { const b = e.target.closest('[data-lc]'); if (b) openLedger(b.dataset.lc); };
+/* colour statement PDF for one customer */
+function ledgerPdf(c, rows) {
+  const {jsPDF} = window.jspdf, doc = new jsPDF({unit: 'mm', format: 'a4', compress: true}); addFonts(doc);
+  const T = (x, y, s, f, pt, col, a = 'left') => { doc.setFont(FK[f], 'normal'); doc.setFontSize(pt); doc.setTextColor(col); doc.text(String(s), x, y, {align: a}); };
+  const GRN = '#1f8a3b', ADV = '#1565c0', bc = b => b > 0 ? RED : b < 0 ? ADV : GRN, co = CO;
+  const head = () => {
+    doc.setFillColor(NAVY); doc.rect(0, 0, 210, 30, 'F');
+    for (const [y, col] of [[27.6, RED], [28.4, YEL], [29.2, BLU]]) { doc.setFillColor(col); doc.rect(0, y, 210, .8, 'F'); }
+    if (IMG.logo) doc.addImage(IMG.logo, 'PNG', 14, 5, 18, 18, 'logo', 'FAST');
+    T(36, 15, co.name1 || '', 'x', 16, '#ffffff'); T(36, 21, String(co.name2 || '').toUpperCase(), 's', 7.5, '#ff8a80');
+    T(196, 13, 'ACCOUNT STATEMENT', 'b', 12, '#ffffff', 'right'); T(196, 19, [co.phone, co.email].filter(Boolean).join('  ·  '), 'r', 7.5, '#dfe7f2', 'right');
+  };
+  head(); let y = 40;
+  T(14, y, 'To', 's', 8, '#6b7280'); T(196, y, `Date: ${dmy(today())}`, 'm', 9, '#1b2433', 'right');
+  T(14, y + 6, c.name, 'b', 12, NAVY); let ay = y + 11;
+  for (const l of String(c.addr || '').split('\n').filter(Boolean).slice(0, 3)) { T(14, ay, l, 'r', 9, '#1b2433'); ay += 4.5; }
+  y = Math.max(ay, y + 12) + 2;
+  const box = [['TOTAL BILLED', c.billed, NAVY], ['TOTAL RECEIVED', c.got, GRN], c.bal < 0 ? ['ADVANCE', -c.bal, ADV] : ['BALANCE DUE', c.bal, RED]];
+  box.forEach(([l, v, col], i) => { const x = 14 + i * 61.3; doc.setFillColor(col); doc.roundedRect(x, y, 59, 17, 2, 2, 'F'); T(x + 4, y + 6, l, 's', 7.5, '#ffffff'); T(x + 4, y + 13, money(v), 'b', 12.5, '#ffffff'); });
+  y += 25;
+  const X = [14, 36, 120, 146, 172, 196];   // date | particulars | billed | received | balance
+  const th = () => { doc.setFillColor(NAVY); doc.rect(14, y, 182, 8, 'F'); T(16, y + 5.4, 'DATE', 's', 8, '#fff'); T(38, y + 5.4, 'PARTICULARS', 's', 8, '#fff');
+    T(144, y + 5.4, 'BILLED', 's', 8, '#fff', 'right'); T(170, y + 5.4, 'RECEIVED', 's', 8, '#fff', 'right'); T(194, y + 5.4, 'BALANCE', 's', 8, '#fff', 'right'); y += 8; };
+  th();
+  rows.forEach(x => {
+    doc.setFont(FK.r, 'normal'); doc.setFontSize(8.5); const lines = doc.splitTextToSize(x.p, 80), h = Math.max(7, lines.length * 4 + 3);
+    if (y + h > 272) { doc.addPage(); head(); y = 38; th(); }
+    doc.setFillColor(x.t === 'pay' ? '#eaf6ed' : x.t === 'op' ? '#fff6dd' : '#fcefef'); doc.rect(14, y, 182, h, 'F');
+    doc.setFillColor(x.t === 'pay' ? GRN : x.t === 'op' ? YEL : RED); doc.rect(14, y, 1.2, h, 'F');
+    T(16.5, y + 4.8, dmy(x.d), 'r', 8.5, '#1b2433'); doc.setTextColor('#1b2433'); doc.text(lines, 38, y + 4.8);
+    if (x.dr) T(144, y + 4.8, money(x.dr), 's', 8.5, RED, 'right'); if (x.cr) T(170, y + 4.8, money(x.cr), 's', 8.5, GRN, 'right');
+    T(194, y + 4.8, money(Math.abs(x.bal)) + (x.bal < 0 ? ' Adv' : ''), 'b', 8.5, bc(x.bal), 'right');
+    doc.setDrawColor('#d6dce5'); doc.setLineWidth(.2); doc.line(14, y + h, 196, y + h); y += h;
+  });
+  if (y + 14 > 285) { doc.addPage(); head(); y = 38; }
+  y += 4; doc.setFillColor(bc(c.bal)); doc.roundedRect(110, y, 86, 10, 2, 2, 'F');
+  T(114, y + 6.6, c.bal < 0 ? 'ADVANCE WITH US' : c.bal > 0 ? 'BALANCE TO PAY' : 'FULLY SETTLED', 's', 8.5, '#fff'); T(192, y + 6.8, money(Math.abs(c.bal)), 'b', 11, '#fff', 'right');
+  const n = doc.getNumberOfPages(); for (let i = 1; i <= n; i++) { doc.setPage(i); T(105, 290, `${co.short || co.addr || ''}${n > 1 ? `   ·   Page ${i} of ${n}` : ''}`, 'r', 7, '#6b7280', 'center'); }
+  doc.setProperties({title: `Statement ${c.name}`, author: [co.name1, co.name2].join(' ')});
+  return doc;
+}
+
 /* ---------- online saving (Supabase): quotations and company details, shared by the team ---------- */
 const SB_URL = 'https://jabsfeqmoxsukcwowsye.supabase.co', SB_KEY = 'sb_publishable_uFyCSjd6VKrDIRvFRYaMaQ_eaebrAUg';
 let SB = null, USER = null, MEMBER = null, LASTERR = '', flushing = false, coT = 0, TEAM = [];
-let PEND = load('uq_pend', () => ({q: {}, co: false}));
+let PEND = load('uq_pend', () => ({q: {}, co: false})); PEND.p ??= {};
 const splitKey = k => { const m = /^([qim])\|([\s\S]*)$/.exec(k); return m ? [m[1], m[2]] : ['q', k]; };
 PEND.q = Object.fromEntries(Object.entries(PEND.q || {}).map(([k, v]) => [splitKey(k).join('|'), v]));   // older queue keys were the bare number
 const storePend = () => { try { localStorage.setItem('uq_pend', JSON.stringify(PEND)); } catch {} };
@@ -579,7 +712,7 @@ const cloud = {
   remove(q) { if (!SB) return; PEND.q[key(q)] = {del: true}; storePend(); flush(); },
   company() { if (!SB) return; PEND.co = true; storePend(); clearTimeout(coT); coT = setTimeout(flush, 1500); }
 };
-const nPend = () => Object.keys(PEND.q).length + (PEND.co ? 1 : 0);
+const nPend = () => Object.keys(PEND.q).length + Object.keys(PEND.p).length + (PEND.co ? 1 : 0);
 async function flush() {
   if (!SB || !USER || !MEMBER || flushing || !navigator.onLine) return acct();
   flushing = true;
@@ -589,6 +722,12 @@ async function flush() {
         : await SB.from('quotations').upsert({kind, no, data: q, client: q.to || null, qdate: q.date || null, grand: p.rec.grand || 0, deleted: false}, {onConflict: 'kind,no'});
       if (res.error) throw res.error;
       delete PEND.q[k]; storePend();
+    }
+    for (const [id, p] of Object.entries(PEND.p)) {
+      const res = p.del ? await SB.from('payments').update({deleted: true}).eq('id', id)
+        : await SB.from('payments').upsert({id, data: p.rec, client: p.rec.to || null, pdate: p.rec.date || null, amount: p.rec.amt || 0, deleted: false}, {onConflict: 'id'});
+      if (res.error) throw res.error;
+      delete PEND.p[id]; storePend();
     }
     if (PEND.co) { const {error} = await SB.from('company').upsert({id: 1, data: CO}); if (error) throw error; PEND.co = false; storePend(); }
     LASTERR = '';
@@ -608,6 +747,11 @@ async function pull() {
     for (const s of SAVED) if (!seen.has(key(s.q)) && !PEND.q[key(s.q)]) PEND.q[key(s.q)] = {rec: s};   // saved on this phone before signing in
     for (const x of r.data) { const k = kx(x); if (PEND.q[k]) continue; if (x.deleted) map.delete(k); else map.set(k, {q: {...x.data, type: kindOf(x.kind)}, grand: +x.grand, at: Date.parse(x.updated_at)}); }
     SAVED = [...map.values()].sort((a, b) => (b.at || 0) - (a.at || 0)); storePend(); store();
+    const pr = await SB.from('payments').select('id,data,deleted').limit(10000); if (pr.error) throw pr.error;
+    const pm = new Map(PAY.map(x => [x.id, x])), pseen = new Set(pr.data.map(x => x.id));
+    for (const x of PAY) if (!pseen.has(x.id) && !PEND.p[x.id]) PEND.p[x.id] = {rec: x};
+    for (const x of pr.data) { if (PEND.p[x.id]) continue; if (x.deleted) pm.delete(x.id); else pm.set(x.id, {...x.data, id: x.id}); }
+    PAY = [...pm.values()]; storePay(); storePend(); ledger();
     for (const k of CF) $('c_' + k).value = CO[k] || '';
     // a blank, unsaved form takes the next free number from the team's list
     if (!hasContent()) { const n = nextNumber(Q.type); if (n !== Q.no) { Q.no = n; $('no').value = n; } }
@@ -680,7 +824,7 @@ async function cloudStart() {
   if (hasContent()) { const was = Q; convert(was.type, null);
     say(`New ${{q: 'quotation', i: 'invoice', m: 'material list'}[Q.type] || 'quotation'} ${Q.no}. Your last one, ${was.no}${String(was.to || '').trim() ? ' for ' + was.to : ''}, is in Saved.`); }
   else fill();
-  pick();
+  ledger(); pick();
   cloudStart();
   await wait();
   MD = new window.jspdf.jsPDF({unit: 'mm', format: 'a4'}); addFonts(MD);
