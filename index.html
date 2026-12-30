@@ -89,7 +89,7 @@ details.card[open] summary{margin-bottom:12px}
 .locked .wrap,.locked .bar,.locked header,.locked .tabs{display:none!important}
 .ty-i .qonly,.ty-m .qonly,.ty-q .ionly,.ty-m .ionly,.ty-q .monly,.ty-i .monly,.nogst .gonly,.ty-m .gonly,.ty-m .nom{display:none!important}
 .bd.m{background:#b45309}
-.tabs{position:sticky;top:0;z-index:6;background:#fff;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.tabs{position:sticky;top:0;z-index:6;background:#fff;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 12.5px UI;color:var(--mute);border-bottom:3px solid transparent}
 .tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-current=page]{color:var(--navy);border-bottom-color:var(--or);background:#f3f6fa}
@@ -132,6 +132,14 @@ input[readonly]{background:#e9edf2;color:#46546a}
 .fbtn{display:inline-flex!important;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:9px;padding:0 16px;font:600 15px UI!important;color:var(--navy)!important;cursor:pointer;position:relative;background:#fff}.fbtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .pi{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fbfcfd}.pi .w{grid-column:1/-1}
 @media(max-width:480px){.item .row{grid-template-columns:1fr 1fr 1fr}.bar button{font-size:14.5px}.bar .wa svg{display:none}.bar{padding-top:8px}}
+#gear{margin-left:auto;width:46px;min-height:46px;padding:0;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:10px;color:#fff}#gear svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;display:block;margin:auto}
+.tabs button{padding-left:0!important;padding-right:0!important;font-size:12px!important;min-width:0}
+.kpi.top.four button:nth-child(3){border-left:0}.kpi.top.four button:nth-child(n+3){border-top:1px solid var(--line)}
+.sbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.sbtn .w{grid-column:1/-1}
+.item details{margin-top:8px}.item details summary{font-size:14px;color:var(--mute);cursor:pointer;padding:6px 0}
+#sfSeg.off,#tySeg{display:none}
+@media(max-width:400px){.tabs button{font-size:10.8px!important;letter-spacing:-.1px}header h1{font-size:16.5px!important}.scard{padding:12px 10px}.rt.ms td,.rt.ms th{padding:7px 3px!important;font-size:11.5px!important}.sbtn button{padding:0 6px;font-size:14.5px}}
+@media(max-width:480px){.sv .x{padding:0 11px}.rt.ms td,.rt.ms th{padding:7px 5px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -143,52 +151,55 @@ input[readonly]{background:#e9edf2;color:#46546a}
 <header>
 <svg viewBox="0 0 180 180" aria-hidden="true" id="hlogo"></svg>
 <div><h1>United Electro Mech</h1><small>ENGINEERING</small></div>
+<button type="button" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
 </header>
-<nav class="tabs" id="tabs" aria-label="Sections"><button type="button" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button><button type="button" data-v="make"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create</button><button type="button" data-v="hist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>History</button><button type="button" data-v="led"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Ledger</button><button type="button" data-v="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>More</button></nav>
+<nav class="tabs" id="tabs" aria-label="Sections"><button type="button" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/></svg>Dashboard</button><button type="button" data-v="quo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>Quotation</button><button type="button" data-v="inv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Invoice</button><button type="button" data-v="cus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Customer</button><button type="button" data-v="sup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Supplier</button><button type="button" data-v="exp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM4 7l12-4v4"/><path d="M15 13h5"/></svg>Expenses</button></nav>
 <div class="wrap">
 <main>
   <section class="card" id="acct" hidden></section>
   <section class="card vw v-make">
     <div class="seg" id="tySeg" role="group" aria-label="Document type"><button type="button" data-ty="q">Quotation</button><button type="button" data-ty="i">Invoice</button><button type="button" data-ty="m">Materials</button></div>
+    <div class="seg nom" id="gstSeg" role="group" aria-label="GST"><button type="button" data-g="1">With GST</button><button type="button" data-g="0">Without GST</button></div>
     <div class="g">
       <label><span id="noL">Quotation No.</span><input id="no"></label>
       <label>Date<input id="date" type="date"></label>
       <label class="qonly">Status<select id="qst"><option value="">Pending</option><option value="acc">Accepted</option><option value="rej">Rejected</option></select></label>
       <label class="qonly">Valid for (days)<input id="valid" type="number" min="0" inputmode="numeric"></label>
-      <label class="ionly">Quotation ref. (optional)<input id="ref" placeholder="e.g. Quote-6"></label>
+      <input id="ref" type="hidden">
       <label class="monly">Required by (optional)<input id="need" type="date"></label>
     </div>
   </section>
   <section class="card vw v-make"><h2>To</h2>
     <div class="g" style="grid-template-columns:minmax(0,1fr)">
       <label id="custL" hidden><span id="custLT">Existing customer</span><select id="cust"></select></label>
-      <label><span id="toL">Client name</span><input id="to" list="custNames" autocomplete="off" placeholder="e.g. Mattoor Madam"></label><datalist id="custNames"></datalist><datalist id="units"><option value="Nos"><option value="Mtr"><option value="Set"><option value="Kg"><option value="Roll"><option value="Pkt"><option value="Box"><option value="Ltr"><option value="Pair"></datalist>
+      <label><span id="toL">Customer name</span><input id="to" list="custNames" autocomplete="off" placeholder="e.g. Mattoor Madam"></label><datalist id="custNames"></datalist><datalist id="units"><option value="Nos"><option value="Mtr"><option value="Set"><option value="Kg"><option value="Roll"><option value="Pkt"><option value="Box"><option value="Ltr"><option value="Pair"></datalist>
+      <label>Phone / WhatsApp number<input id="wa" type="tel" inputmode="tel" placeholder="e.g. 98470 12345"></label>
       <label>Address / place<textarea id="addr" rows="2" placeholder="e.g. Thiruvananthapuram"></textarea></label>
-      <label class="nom">Client GSTIN (optional)<input id="cgstin" autocomplete="off" placeholder="e.g. 32ABCDE1234F1Z5"></label>
-      <label>WhatsApp number (optional)<input id="wa" type="tel" inputmode="tel" placeholder="e.g. 98470 12345"></label>
+      <label class="nom gonly">Client GSTIN (optional)<input id="cgstin" autocomplete="off" placeholder="e.g. 32ABCDE1234F1Z5"></label>
+      
     </div>
   </section>
   <section class="card vw v-make"><h2 id="itH">Items</h2>
     <div id="items"></div>
     <button id="add" type="button">+ Add item</button>
-    <div class="seg nom" id="gstSeg" role="group" aria-label="GST" style="margin-top:14px"><button type="button" data-g="1">With GST</button><button type="button" data-g="0">Without GST</button></div>
     <div class="g gonly">
       <label>GST rate<select id="gst"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option><option value="c">Other rate</option></select></label>
       <label id="gstcL" hidden>Rate %<input id="gstc" inputmode="decimal"></label>
       <label class="chk" style="align-self:end;min-height:46px"><input id="igst" type="checkbox"> IGST (client in another state)</label>
     </div>
+    <label class="nom" style="margin-top:12px">Discount (₹)<input id="disc" inputmode="decimal" placeholder="0"></label>
     <div class="g ionly" style="margin-top:12px"><label>Amount received now (₹, optional)<input id="rcv" inputmode="decimal" placeholder="0"></label><label>Received by<select id="rcvm"></select></label></div>
     <div class="tot nom" id="tot"></div>
-    <p class="note warn" id="gwarn" hidden>For a tax invoice, add your GSTIN under Company details.</p>
+    <p class="note warn" id="gwarn" hidden>For a tax invoice, add your GSTIN in Settings.</p>
   </section>
-  <section class="card vw v-make"><label>Notes, payment terms (optional, printed)<textarea id="notes" rows="2"></textarea></label></section>
-  <details class="card vw v-make"><summary>Terms &amp; conditions</summary>
+  <details class="card vw v-make"><summary>Notes, terms &amp; conditions</summary>
+    <label style="margin-bottom:10px">Notes (optional, printed)<textarea id="notes" rows="2"></textarea></label>
     <label>One term per line<textarea id="terms" rows="9"></textarea></label>
     <p style="margin:8px 0 0"><button id="termsReset" type="button" class="x">Reset to default terms</button></p>
   </details>
   <button type="button" class="pvbtn vw v-make" id="pvBtn">Show preview</button>
   <div class="two vw v-make" id="outRow"><button type="button" id="printB">Print</button><button type="button" id="mailB">Email / other apps</button></div>
-  <section class="card vw v-set" id="setCard"><p style="margin:0 0 10px"><button type="button" class="x nav" data-go="more">← More</button></p><h2>Company details</h2><p class="warn" id="setRO" hidden>Only an admin can change these.</p>
+  <section class="card vw v-set" id="setCard"><p style="margin:0 0 10px"><button type="button" class="x nav" data-go="home">← Dashboard</button></p><h2>Settings</h2><p class="warn" id="setRO" hidden>Only an admin can change these.</p>
     <div class="g">
       <label>Name (big line)<input id="c_name1"></label>
       <label>Second line<input id="c_name2"></label>
@@ -217,17 +228,18 @@ input[readonly]{background:#e9edf2;color:#46546a}
     <div class="g" style="margin-top:10px">
       <label>New documents start<select id="c_gstDef"><option value="1">With GST</option><option value="0">Without GST</option></select></label>
       <label>Usual GST rate %<input id="c_gstRate" inputmode="decimal"></label>
-      <label>GST paid on purchases<select id="c_itc"><option value="">Count as cost</option><option value="1">Claimed back (input credit)</option></select></label>
+      <label hidden>GST paid on purchases<select id="c_itc"><option value="">Count as cost</option><option value="1">Claimed back (input credit)</option></select></label>
     </div>
-    <p class="note" style="color:var(--mute);margin:6px 0 0">Ask your accountant before choosing "Claimed back". It changes the profit shown.</p>
+
     <div class="g" style="margin-top:10px">
       <div class="pic"><span>Logo</span><img id="logoP" alt="" hidden><label class="fbtn">Choose<input type="file" accept="image/*" data-img="logoImg"></label><button type="button" class="x" data-noimg="logoImg">Use UEM logo</button></div>
       <div class="pic"><span>Authorised signature</span><img id="signP" alt="" hidden><label class="fbtn">Choose<input type="file" accept="image/*" data-img="signImg"></label><button type="button" class="x" data-noimg="signImg">Remove</button></div>
     </div>
+    <div class="sbtn" style="margin:16px 0 0;grid-template-columns:repeat(3,1fr)"><button type="button" data-go="backup">Backup</button><button type="button" data-go="log">Activity log</button><button type="button" data-go="users" id="setUsers">Users</button></div>
     <div id="acct2" hidden style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"></div>
   </section>
   <div class="vw v-scr" id="scr"></div>
-  <section class="card vw v-hist" id="savedCard"><h2>History</h2><label style="margin-bottom:10px">Find<input id="histQ" type="search" placeholder="Name or number" autocomplete="off"></label><div class="seg sm" id="sfSeg" role="group" aria-label="Show"><button type="button" data-sf="a">All</button><button type="button" data-sf="q">Quotes</button><button type="button" data-sf="i">Invoices</button><button type="button" data-sf="m">Materials</button></div><div class="saved" id="saved"></div></section>
+  <section class="card vw v-hist" id="savedCard"><div class="hd"><h2 id="histH">Quotations</h2><button type="button" class="pri" id="histN">+ New</button></div><label style="margin-bottom:10px">Find<input id="histQ" type="search" placeholder="Name or number" autocomplete="off"></label><div class="seg sm" id="sfSeg" role="group" aria-label="Show"><button type="button" data-sf="q">Quotations</button><button type="button" data-sf="m">Material lists</button></div><div class="saved" id="saved"></div></section>
 </main>
 <aside class="side vw v-make"><div class="pv" id="pv" aria-label="Quotation preview"></div></aside>
 </div>
@@ -267,7 +279,7 @@ const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2
 const freshCo = () => ({name1: 'UNITED ELECTRO MECH', name2: 'ENGINEERING', person: 'Dinoop P', phone: '+91 96053 41764', email: 'unitedelectromech2026@gmail.com', gstin: '',
   addr: 'PALLITHAZHAM, KODAMPUZHA, FAROOK COLLEGE PO, KOZHIKODE, KERALA – 673632', short: 'Farook College PO, Kozhikode – 673632', band: 'LT PANELS · CONTROL PANELS', qpre: 'Quote-', ipre: 'INV-', mpre: 'ML-', nipre: 'BILL-', bank: '', gstDef: '1', gstRate: '18', itc: '', tq: '', ti: '', logoImg: '', signImg: ''});
 const DEFT = {q: TERMS, i: TERMS_I, m: TERMS_M};
-const freshQ = (type = 'q', no, co = {}) => ({uid: newId(), type, no: no || {q: 'Quote-1', i: 'INV-1', m: 'ML-1'}[type], date: today(), valid: 10, ref: '', need: '', to: '', addr: '', cgstin: '', items: [{n: '', d: '', h: '', mk: '', u: 'Nos', q: 1, p: ''}], gstOn: co.gstDef !== '0', gst: +(co.gstRate ?? 18) || 0, igst: false, st: '', notes: '', rcv: '', rcvm: '', terms: DEFT[type]});
+const freshQ = (type = 'q', no, co = {}) => ({uid: newId(), type, no: no || {q: 'Quote-1', i: 'INV-1', m: 'ML-1'}[type], date: today(), valid: 10, ref: '', need: '', to: '', addr: '', cgstin: '', items: [{n: '', d: '', h: '', mk: '', u: 'Nos', q: 1, p: ''}], gstOn: co.gstDef !== '0', gst: +(co.gstRate ?? 18) || 0, igst: false, st: '', notes: '', disc: '', rcv: '', rcvm: '', terms: DEFT[type]});
 /* older records: no type = quotation; GST rate 0 = without GST */
 const norm = q => { q.type = kindOf(q.type); q.need ??= ''; if (q.gstOn === undefined) { q.gstOn = Number(q.gst) > 0; if (!q.gstOn) q.gst = 18; } q.ref ??= ''; q.cgstin ??= ''; return q; };
 const key = q => kindOf(q.type) + '|' + q.no;
@@ -286,9 +298,9 @@ const r2 = n => Math.round(+(n * 100).toFixed(4)) / 100 || 0;
 const money = n => '₹' + r2(n).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 function totals(d = Q) {
   const rows = (d.items || []).filter(it => String(it.n || '').trim() || num(it.p)).map(it => { const g = r2(num(it.q) * num(it.p)), ds = Math.min(100, Math.max(0, num(it.ds))), off = r2(g * ds / 100); return {...it, q: num(it.q), p: num(it.p), ds, off, t: r2(g - off)}; });
-  const sub = r2(rows.reduce((a, r) => a + r.t, 0)), rate = d.gstOn ? num(d.gst) : 0, tax = [], T = {cgst: 0, sgst: 0, igst: 0};
+  const gross = r2(rows.reduce((a, r) => a + r.t, 0)), disc = Math.min(gross, Math.max(0, r2(num(d.disc)))), sub = r2(gross - disc), rate = d.gstOn ? num(d.gst) : 0, tax = [], T = {cgst: 0, sgst: 0, igst: 0};
   if (d.gstOn) { if (d.igst) { T.igst = r2(sub * rate / 100); tax.push([`IGST @ ${rate}%`, T.igst]); } else { T.cgst = T.sgst = r2(sub * rate / 200); tax.push([`CGST @ ${rate / 2}%`, T.cgst], [`SGST @ ${rate / 2}%`, T.sgst]); } }
-  return {rows, sub, tax, ...T, grand: r2(sub + T.cgst + T.sgst + T.igst)};
+  return {rows, gross, disc, sub, tax, ...T, grand: r2(sub + T.cgst + T.sgst + T.igst)};
 }
 function words(n) {
   const a = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
@@ -326,7 +338,7 @@ function build() {
   const L = (x1, y1, x2, y2, s, lw = .3) => G.push({t: 'l', x1, y1, x2, y2, s, lw});
   const T = (x, y, s, f, pt, c, a = 'l', cs = 0) => { s = String(s ?? ''); if (s) G.push({t: 'x', x, y, s, f, pt, c, a, cs, w: tw(s, f, pt, cs)}); };
   const IM = (k, x, y, w, h) => G.push({t: 'i', k, x, y, w, h});
-  const c = CO, {rows, sub, tax, grand} = totals();
+  const c = CO, {rows, gross, disc, sub, tax, grand} = totals();
   const page = () => {
     G = []; pages.push(G);
     IM('wm', 50, 93.5, 110, 110);
@@ -396,7 +408,7 @@ function build() {
     y += h;
   });
   if (MAT) close(); else {
-  const tl = tax.length ? [['Sub Total', sub], ...tax] : [];
+  const tl = [...(disc ? [['Sub Total', gross], ['Less Discount', disc]] : []), ...(tax.length ? [[disc ? 'Taxable Amount' : 'Sub Total', sub], ...tax] : [])];
   if (y + tl.length * 6.6 + 8 + 8 > LIM) { close(); page(); ty = y; }
   for (const [k, v] of tl) { R(14, y, 182, 6.6, null, GR); L(X[4], y, X[4], y + 6.6, GR); T(X[4] - 3, y + 4.5, k, 'm', 9.6, '#2b3a50', 'r'); T(X[5] - 3, y + 4.5, money(v), 'r', 9.6, '#1b2433', 'r'); y += 6.6; }
   R(14, y, 182, 8, NAVY); L(X[4], y, X[4], y + 7, '#3a5683'); R(14, y + 7, 182, 1, RED);
@@ -481,21 +493,20 @@ function pdf() {
 
 /* ---------- form ---------- */
 const CF = ['name1', 'name2', 'person', 'phone', 'email', 'gstin', 'addr', 'short', 'band', 'qpre', 'ipre', 'nipre', 'mpre', 'bank', 'gstDef', 'gstRate', 'itc', 'tq', 'ti'];
-const QF = ['no', 'date', 'valid', 'ref', 'need', 'to', 'addr', 'cgstin', 'wa', 'notes', 'rcv', 'rcvm', 'terms'];
+const QF = ['no', 'date', 'valid', 'ref', 'need', 'to', 'addr', 'cgstin', 'wa', 'notes', 'disc', 'rcv', 'rcvm', 'terms'];
 const lineT = it => { const g = r2(num(it.q) * num(it.p)); return r2(g - r2(g * Math.min(100, Math.max(0, num(it.ds))) / 100)); };
 function itemsForm() {
-  $('items').innerHTML = Q.items.map((it, i) => `<div class="item" data-i="${i}">
+  $('items').innerHTML = Q.items.map((it, i) => { const unit = `<label>Unit<input data-k="u" value="${esc(it.u ?? 'Nos')}" list="units" placeholder="Nos"></label>`; return `<div class="item" data-i="${i}">
     <div class="top"><span>Item ${i + 1}</span>${Q.items.length > 1 ? `<button type="button" class="x" data-del="${i}" aria-label="Remove item ${i + 1}">Remove</button>` : ''}</div>
     <label>Item name<input data-k="n" value="${esc(it.n)}" placeholder="e.g. CT Meter Panel"></label>
     <label>Description, specifications (optional)<textarea data-k="d" rows="2" style="min-height:46px" placeholder="e.g. 400A, IP42, powder coated">${esc(it.d ?? '')}</textarea></label>
     <label class="monly">Make / brand (optional)<input data-k="mk" value="${esc(it.mk ?? '')}" placeholder="e.g. Schneider, L&amp;T"></label>
-    <label class="ionly">HSN/SAC code (optional)<input data-k="h" value="${esc(it.h ?? '')}" inputmode="numeric" placeholder="e.g. 8537"></label>
-    <div class="row"><label>Qty<input data-k="q" value="${esc(it.q)}" inputmode="decimal"></label><label>Unit<input data-k="u" value="${esc(it.u ?? 'Nos')}" list="units" placeholder="Nos"></label><label class="nom">Price (₹)<input data-k="p" value="${esc(it.p)}" inputmode="decimal" placeholder="0"></label><label class="nom">Discount %<input data-k="ds" value="${esc(it.ds ?? '')}" inputmode="decimal" placeholder="0"></label><div class="lt nom" data-lt>${money(lineT(it))}</div></div></div>`).join('');
+    <div class="row"><label>Qty<input data-k="q" value="${esc(it.q)}" inputmode="decimal"></label>${Q.type === 'm' ? unit : ''}<label class="nom">Price (₹)<input data-k="p" value="${esc(it.p)}" inputmode="decimal" placeholder="0"></label>${num(it.ds) ? `<label class="nom">Discount %<input data-k="ds" value="${esc(it.ds)}" inputmode="decimal"></label>` : ''}<div class="lt nom" data-lt>${money(lineT(it))}</div></div>${Q.type === 'm' ? '' : `<details${it.h || (it.u && it.u !== 'Nos') ? ' open' : ''}><summary>Unit, HSN code</summary><div class="g">${unit}<label>HSN/SAC code<input data-k="h" value="${esc(it.h ?? '')}" inputmode="numeric" placeholder="e.g. 8537"></label></div></details>`}</div>`; }).join('');
 }
 function modeUI() {
   const inv = Q.type === 'i', mat = Q.type === 'm', b = document.body.classList;
   b.toggle('ty-i', inv); b.toggle('ty-m', mat); b.toggle('ty-q', !inv && !mat); b.toggle('nogst', !Q.gstOn);
-  $('toL').textContent = mat ? 'Supplier name' : 'Client name'; $('custLT').textContent = mat ? 'Existing supplier' : 'Existing customer';
+  $('toL').textContent = mat ? 'Supplier name' : 'Customer name'; $('custLT').textContent = mat ? 'Existing supplier' : 'Existing customer';
   $('to').placeholder = mat ? 'e.g. Malabar Electricals' : 'e.g. Mattoor Madam';
   for (const x of $('tySeg').children) x.setAttribute('aria-pressed', String(x.dataset.ty === Q.type));
   for (const x of $('gstSeg').children) x.setAttribute('aria-pressed', String(x.dataset.g === (Q.gstOn ? '1' : '0')));
@@ -516,7 +527,7 @@ let raf = 0;
 function update() {
   store();
   const t = totals();
-  $('tot').innerHTML = (t.tax.length ? [['Sub total', t.sub], ...t.tax] : []).map(([k, v]) => `<div><span>${k}</span><span>${money(v)}</span></div>`).join('') + `<div class="gt"><span>Grand total</span><span>${money(t.grand)}</span></div>`;
+  $('tot').innerHTML = [...(t.disc ? [['Sub total', t.gross], ['Less discount', t.disc]] : []), ...(t.tax.length ? [[t.disc ? 'Taxable amount' : 'Sub total', t.sub], ...t.tax] : [])].map(([k, v]) => `<div><span>${k}</span><span>${money(v)}</span></div>`).join('') + `<div class="gt"><span>Grand total</span><span>${money(t.grand)}</span></div>`;
   $('sum').textContent = `${Q.no || ''} · ${Q.type === 'm' ? t.rows.length + ' item' + (t.rows.length === 1 ? '' : 's') : money(t.grand)}`;
   $('gwarn').hidden = !(Q.type === 'i' && gstApplies() && !String(CO.gstin || '').trim());
   cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (MD) $('pv').innerHTML = build().map(svgPage).join(''); });
@@ -528,7 +539,7 @@ $('qst').onchange = e => { Q.st = e.target.value; update(); };
 /* state code in the client's GSTIN decides CGST+SGST or IGST */
 $('cgstin').addEventListener('change', () => { const g = String(Q.cgstin || '').trim().toUpperCase(); if (/^\d{2}[A-Z0-9]{13}$/.test(g)) { Q.igst = g.slice(0, 2) !== (/^\d{2}/.exec(String(CO.gstin || '').trim())?.[0] || '32'); $('igst').checked = Q.igst; update(); } });
 $('gstSeg').onclick = e => { const g = e.target.closest('[data-g]'); if (!g) return; const on = g.dataset.g === '1'; if (on === !!Q.gstOn) return;
-  if (Q.type === 'i' && savedOf(Q)) return say('GST and non-GST invoices have separate numbers. Use Duplicate in History to make the other kind.');
+  if (Q.type === 'i' && savedOf(Q)) return say('GST and non-GST invoices have separate numbers. Use Copy in the invoice list to make the other kind.');
   Q.gstOn = on; if (Q.type === 'i') { Q.no = ''; Q.no = nextNumber('i'); $('no').value = Q.no; } modeUI(); update(); };
 $('tySeg').onclick = e => { const t = e.target.closest('[data-ty]'); if (t && t.dataset.ty !== Q.type) convert(t.dataset.ty, hasContent() && (t.dataset.ty === 'm') === (Q.type === 'm') ? Q : null); };
 $('igst').onchange = e => { Q.igst = e.target.checked; update(); };
@@ -650,15 +661,16 @@ const PILL = {Paid: 'g', Accepted: 'g', 'Part paid': 'o', Pending: 'o', Unpaid: 
 const pill = t => `<i class="pl ${PILL[t] || 'n'}">${t}</i>`;
 function savedList() {
   custList(); if (document.body.dataset.v !== 'hist') return;
+  if (SF === 'a') SF = 'q'; $('sfSeg').classList.toggle('off', SF === 'i'); $('histH').textContent = {q: 'Quotations', i: 'Invoices', m: 'Material lists'}[SF]; $('histN').textContent = {q: '+ New quotation', i: '+ New invoice', m: '+ New list'}[SF];
   for (const x of $('sfSeg').children) x.setAttribute('aria-pressed', String(x.dataset.sf === SF));
   const f = ckey($('histQ').value), st = invState();
   const rows = SAVED.map((s, i) => [s, i]).filter(([s]) => (SF === 'a' || kindOf(s.q.type) === SF) && (!f || ckey(s.q.to).includes(f) || ckey(s.q.no).includes(f)));
   $('saved').innerHTML = rows.length ? rows.slice(0, 200).map(([s, i]) => { const q = s.q, t = kindOf(q.type), n = (q.items || []).filter(it => String(it.n || '').trim()).length, x = st.get(uidOf(q));
     const state = q.st === 'cancel' ? 'Cancelled' : q.draft ? 'Draft' : t === 'q' ? qState(q) : t === 'i' ? x?.st : '';
-    return `<div class="sv"><span><i class="bd ${t}">${{q: 'QTN', i: q.gstOn ? 'GST' : 'BILL', m: 'MAT'}[t]}</i><b>${esc(q.no)}</b> ${state ? pill(state) : ''}<br>${esc(q.to || '—')} · ${dmy(q.date)} · ${t === 'm' ? n + ' item' + (n === 1 ? '' : 's') : money(s.grand)}${x && x.bal > 0 && x.paid > 0 ? ` · balance ${money(x.bal)}` : ''}</span><span><button type="button" class="x" data-open="${i}">Open</button>${t === 'q' && q.st !== 'cancel' ? `<button type="button" class="x gr" data-inv="${i}">Make invoice</button>` : ''}${t === 'i' && !q.draft && x?.bal > 0 ? `<button type="button" class="x gr" data-rp="${i}">Payment</button>` : ''}<button type="button" class="x nv" data-dup="${i}">Duplicate</button>${!isAdmin() ? '' : q.st === 'cancel' ? '' : t !== 'm' && !q.draft ? `<button type="button" class="x" data-can="${i}">Cancel</button>` : `<button type="button" class="x" data-rm="${i}" aria-label="Delete ${esc(q.no)}">Delete</button>`}</span></div>`; }).join('') + (rows.length > 200 ? `<p class="note">Showing the newest 200 of ${rows.length}. Search to find older ones.</p>` : '')
+    return `<div class="sv"><span><i class="bd ${t}">${{q: 'QTN', i: q.gstOn ? 'GST' : 'BILL', m: 'MAT'}[t]}</i><b>${esc(q.no)}</b> ${state ? pill(state) : ''}<br>${esc(q.to || '—')} · ${dmy(q.date)} · ${t === 'm' ? n + ' item' + (n === 1 ? '' : 's') : money(s.grand)}${x && x.bal > 0 && x.paid > 0 ? ` · pending ${money(x.bal)}` : ''}</span><span><button type="button" class="x" data-open="${i}">Open</button>${t === 'q' && q.st !== 'cancel' ? `<button type="button" class="x gr" data-inv="${i}">Make invoice</button>` : ''}${t === 'i' && !q.draft && x?.bal > 0 ? `<button type="button" class="x gr" data-rp="${i}">Payment</button>` : ''}<button type="button" class="x nv" data-dup="${i}">Copy</button>${!isAdmin() ? '' : q.st === 'cancel' ? '' : t !== 'm' && !q.draft ? `<button type="button" class="x" data-can="${i}">Cancel</button>` : `<button type="button" class="x" data-rm="${i}" aria-label="Delete ${esc(q.no)}">Delete</button>`}</span></div>`; }).join('') + (rows.length > 200 ? `<p class="note">Showing the newest 200 of ${rows.length}. Search to find older ones.</p>` : '')
     : `<p style="margin:0;color:var(--mute)">${f ? 'Nothing found.' : 'Documents show here once you save or send them.'}</p>`;
 }
-$('histQ').addEventListener('input', savedList);
+$('histQ').addEventListener('input', savedList); $('histN').onclick = () => start(SF);
 $('sfSeg').onclick = e => { const b = e.target.closest('[data-sf]'); if (b) { SF = b.dataset.sf; savedList(); } };
 $('saved').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, s = SAVED[+(d.open ?? d.rm ?? d.inv ?? d.dup ?? d.can ?? d.rp)]; if (!s) return;
@@ -667,7 +679,7 @@ $('saved').addEventListener('click', e => {
   if (d.dup) { if (convert(kindOf(s.q.type), s.q)) go('make'); }
   if (d.rp) openParty('c', s.q.to, s.q.no);
   if (d.can) { const paid = PAY.some(p => p.inv === s.q.no && num(p.amt) > 0 && p.k !== 'open');
-    if (!confirm(`Cancel ${s.q.no}? It stays in History but no longer counts.${kindOf(s.q.type) === 'i' && paid ? "\n\nThe payment already received stays in the customer's ledger as an advance." : ''}`)) return;
+    if (!confirm(`Cancel ${s.q.no}? It stays in the list but no longer counts.${kindOf(s.q.type) === 'i' && paid ? "\n\nThe payment already received stays in the customer's ledger as an advance." : ''}`)) return;
     s.q.st = 'cancel'; s.at = Date.now(); if (uidOf(Q) === uidOf(s.q)) { Q = norm(JSON.parse(JSON.stringify(s.q))); fill(); } store(); cloud.push(s); savedList(); say(`${s.q.no} cancelled.`); }
   if (d.rm && confirm(`Delete ${s.q.no}?`)) { SAVED.splice(SAVED.indexOf(s), 1); if (uidOf(Q) === uidOf(s.q)) { Q = freshQ('q', '', CO); Q.no = nextNumber('q'); fill(); } store(); savedList(); cloud.remove(s.q); say(`${s.q.no} deleted. An admin can bring it back from the Activity log.`); }
 });
@@ -676,7 +688,7 @@ $('pvBtn').onclick = () => { const on = document.body.classList.toggle('pvon'); 
 function pick() { document.activeElement?.blur?.(); $('pick').hidden = false; }
 $('pick').onclick = e => { const b = e.target.closest('[data-pk]'); if (!b) return; $('pick').hidden = true; if (b.dataset.pk) start(b.dataset.pk); };
 function start(t) { if (convert(t, null)) go('make'); }
-$('newQ').onclick = pick;
+$('newQ').onclick = () => start(Q.type);
 $('saveB').onclick = () => { if (issue()) say(`Saved ${Q.no}.`); };
 
 let DL = null;
@@ -741,13 +753,15 @@ function delRec(kind, id) { if (!REC[kind]?.[id]) return; delete REC[kind][id]; 
 const nextV = pre => { let m = 0; for (const p of pre === 'RV' ? PAY : recs('spay')) { const x = /^\w+-(\d+)$/.exec(p.vno || ''); if (x) m = Math.max(m, +x[1]); } return `${pre}-${m + 1}`; };
 
 /* ---------- accounts and payment methods ---------- */
-const MODES = ['Cash', 'UPI', 'Bank transfer', 'Cheque'];
+const MODES = ['Cash', 'UPI', 'Bank transfer'];
 const ACCS = () => { const m = {cash: {id: 'cash', name: 'Cash', type: 'cash', ob: 0}, bank: {id: 'bank', name: 'Bank', type: 'bank', ob: 0}}; for (const a of recs('acc')) m[a.id] = {...m[a.id], ...a}; return Object.values(m); };
 const accOf = p => p.acc || (!p.mode || p.mode === 'Cash' ? 'cash' : 'bank');
 const accName = id => ACCS().find(a => a.id === id)?.name || 'Account';
 function payOpts(sel) { const A = ACCS(), banks = A.filter(a => a.type !== 'cash'), o = [];
   for (const a of A.filter(a => a.type === 'cash')) o.push([`Cash|${a.id}`, a.id === 'cash' ? 'Cash' : a.name]);
   for (const b of banks) for (const m of MODES.slice(1)) o.push([`${m}|${b.id}`, banks.length > 1 ? `${m} · ${b.name}` : m]);
+  if (sel && !o.some(([v]) => v === sel)) o.push([sel, sel.split('|')[0]]);
+  for (const x of o) if (x[1] === 'Bank transfer') x[1] = 'Bank';
   return o.map(([v, l]) => `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(l)}</option>`).join(''); }
 const unpay = v => { const [mode, acc] = String(v || 'Cash|cash').split('|'); return {mode, acc}; };
 
@@ -830,7 +844,7 @@ function moves() {
 const accBal = (id, M = moves(), upto = '') => r2(num(ACCS().find(a => a.id === id)?.ob) + sum(M.filter(x => x.acc === id && (!upto || x.d <= upto)), x => x.in - x.out));
 
 /* ---------- period filter ---------- */
-const PERIOD = {v: {k: 'month', from: '', to: ''}};
+const PH = {k: 'fy', from: '', to: ''}, PE = {k: 'month', from: '', to: ''}, PERIOD = {o: null, get v() { return this.o || (SCR === 'exp' ? PE : PH); }, set v(x) { this.o = x === PH || x === PE ? null : x; }};
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function period(PER = PERIOD.v) {
   const n = new Date(), y = n.getFullYear(), m = n.getMonth(), fy = m >= 3 ? y : y - 1, D = (a, b, c) => iso(new Date(a, b, c));
@@ -878,20 +892,17 @@ const known = (side, n) => [...parties(side).values()].find(c => c.k === ckey(n)
 function partyForm(side, name = '') {
   const c = parties(side).get(ckey(name)), x = c?.rec || {}, used = !!c?.rows.some(r => !r.ob), S = side === 's';
   form(`${c ? 'Edit' : 'New'} ${S ? 'supplier' : 'customer'}`, [{k: 'name', l: 'Name', v: c?.name || name, req: 1, ro: used},
-    S && {k: 'person', l: 'Contact person', v: x.person}, {k: 'phone', l: 'Mobile number', t: 'tel', v: c?.phone, half: 1}, {k: 'email', l: 'Email', v: x.email, half: 1}, {k: 'addr', l: 'Address', t: 'area', v: c?.addr},
-    !S && {k: 'type', l: 'Customer type', t: 'sel', v: x.type || (c?.gstin ? 'r' : 'u'), o: [['u', 'Unregistered'], ['r', 'GST registered']], half: 1}, {k: 'gstin', l: 'GSTIN', v: c?.gstin, half: 1}, S && {k: 'cat', l: 'Category', v: x.cat, half: 1, list: ['Switchgear', 'Busbar and metal', 'Enclosures', 'Cables', 'Transport', 'Other']},
-    {k: 'ob', l: S ? 'Opening balance we owe (₹)' : 'Opening balance they owe (₹)', v: x.ob || '', ph: '0', half: 1}, {k: 'obd', l: 'Balance as on', t: 'date', v: x.obd, half: 1},
-    {t: 'html', html: `<p class="note" style="color:var(--mute);margin:0">Opening balance is money from before you started using the ledger. ${used ? 'The name is fixed because it has entries.' : 'For an advance, type a minus sign first.'}</p>`}],
+    {k: 'phone', l: 'Phone number', t: 'tel', v: c?.phone}, {k: 'addr', l: 'Address', t: 'area', v: c?.addr}, {k: 'gstin', l: 'GSTIN (optional)', v: c?.gstin}, {k: 'ob', l: S ? 'Old pending amount we owe (₹, optional)' : 'Old pending amount (₹, optional)', v: x.ob || '', ph: '0'}],
   v => { const g = v.gstin.toUpperCase(); if (g && !/^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/.test(g)) { say('Check the GSTIN. It has 15 letters and numbers.'); return false; }
-    if (!c && parties(side).has(ckey(v.name))) { say('This name is already in the list.'); return false; } if (!S && v.type === 'r' && !g) { say('Type the GSTIN, or choose Unregistered.'); return false; }
+    if (!c && parties(side).has(ckey(v.name))) { say('This name is already in the list.'); return false; } if (!S) v.type = g ? 'r' : 'u';
     v.name = v.name.replace(/\s+/g, ' '); putRec(S ? 'sup' : 'cust', {...x, ...v, gstin: g, ob: r2(num(v.ob))}); custList(); LCUR = ckey(v.name); LSIDE = side; SCR = 'led'; say(`Saved ${v.name}.`); },
   {del: x.id && !used ? () => { delRec(S ? 'sup' : 'cust', x.id); LCUR = ''; } : null});
 }
 const dueOpts = (side, name, sel) => [['', 'Oldest dues first'], ...(parties(side).get(ckey(name))?.rows || []).filter(r => r.t === 'inv' && (r.left > 0 || r.no === sel)).map(r => [r.no, `${r.p} · ${money(r.left)} left`])];
 function payForm(side, name = '', link = '', old = null) {
   const S = side === 's', left = link && parties(side).get(ckey(name))?.rows.find(r => r.no === link)?.left;
-  form(old ? 'Edit payment' : S ? 'Pay a supplier' : 'Payment received', [{k: 'to', l: S ? 'Supplier' : 'Customer', v: old?.to || name, req: 1, list: names(side), ro: !!(old || name)}, {k: 'amt', l: 'Amount (₹)', t: 'num', v: old?.amt || left || '', req: 1, half: 1}, DATE(old?.date),
-    {k: 'pm', l: S ? 'Paid by' : 'Received by', t: 'sel', raw: payOpts(old ? `${old.mode || 'Cash'}|${accOf(old)}` : ''), half: 1}, (old || name) && {k: 'inv', l: S ? 'For bill' : 'For invoice', t: 'sel', v: old?.inv || old?.pur || link, o: dueOpts(side, old?.to || name, old?.inv || old?.pur || link), half: 1}, {k: 'note', l: 'Note (optional)', v: old?.note, ph: 'e.g. Advance, cheque no. 123456'}],
+  form(old ? 'Edit payment' : S ? 'Payment made' : 'Payment received', [{k: 'to', l: S ? 'Supplier' : 'Customer', v: old?.to || name, req: 1, list: names(side), ro: !!(old || name)}, {k: 'amt', l: 'Amount (₹)', t: 'num', v: old?.amt || left || '', req: 1, half: 1}, DATE(old?.date),
+    {k: 'pm', l: S ? 'Paid by' : 'Received by', t: 'sel', raw: payOpts(old ? `${old.mode || 'Cash'}|${accOf(old)}` : ''), half: 1}, (old || name) && dueOpts(side, old?.to || name, old?.inv || old?.pur || link).length > 1 && {k: 'inv', l: S ? 'For bill' : 'For invoice', t: 'sel', v: old?.inv || old?.pur || link, o: dueOpts(side, old?.to || name, old?.inv || old?.pur || link), half: 1}, {k: 'note', l: 'Note (optional)', v: old?.note, ph: 'e.g. Advance, cheque no. 123456'}],
   v => { const to = known(side, v.to), o = {...(old || {vno: nextV(S ? 'PV' : 'RV')}), to, date: v.date, amt: v.amt, ...unpay(v.pm), note: v.note}; if (S) { o.pur = v.inv || ''; putRec('spay', o); } else { o.k = 'pay'; o.inv = v.inv || ''; putPay(o); } say(`Saved ${money(v.amt)} ${S ? 'paid to' : 'received from'} ${to}.`); },
   {del: old ? () => S ? delRec('spay', old.id) : delPay(old.id) : null});
 }
@@ -903,9 +914,19 @@ function noteForm(side, name) {
 }
 const EXPCAT = ['Labour charges', 'Salary', 'Transportation', 'Installation expenses', 'Material purchases', 'Electricity', 'Rent', 'Fuel', 'Food and accommodation', 'Tools and equipment', 'Office expenses', 'Other expenses'];
 function expForm(old) {
-  form(old ? 'Edit expense' : 'New expense', [{k: 'cat', l: 'Category', t: 'sel', v: old?.cat, o: EXPCAT}, {k: 'amt', l: 'Total amount (₹)', t: 'num', v: old?.amt || '', req: 1, half: 1}, DATE(old?.date), {k: 'pm', l: 'Paid by', t: 'sel', raw: payOpts(old ? `${old.mode}|${accOf(old)}` : ''), half: 1}, {k: 'gst', l: 'GST in it (₹, if any)', t: 'num', v: old?.gst || '', ph: '0', half: 1},
-    {k: 'desc', l: 'Description', v: old?.desc, ph: 'e.g. Diesel for site visit'}, {k: 'payee', l: 'Paid to (optional)', v: old?.payee}, {k: 'att', t: 'file', v: old?.att}, {t: 'html', html: '<p class="note" style="color:var(--mute);margin:0">Enter a supplier\'s material bill under Purchases, not here, so it is not counted twice.</p>'}],
-  async v => { if (v.gst < 0 || v.gst > v.amt) { say('The GST cannot be more than the total.'); return false; } const {pm, att, ...r} = v; putRec('exp', {...(old || {}), ...r, ...unpay(pm), att: await attach(att, old?.att)}); say(`Saved ${money(v.amt)} expense.`); }, {del: old ? () => delRec('exp', old.id) : null});
+  form(old ? 'Edit expense' : 'New expense', [{k: 'amt', l: 'Amount (₹)', t: 'num', v: old?.amt || '', req: 1, half: 1}, DATE(old?.date), {k: 'cat', l: 'Category', t: 'sel', v: old?.cat, o: EXPCAT, half: 1}, {k: 'pm', l: 'Paid by', t: 'sel', raw: payOpts(old ? `${old.mode}|${accOf(old)}` : ''), half: 1}, {k: 'desc', l: 'Description', v: old?.desc, ph: 'e.g. Diesel for site visit'}],
+  v => { const {pm, ...r} = v; putRec('exp', {...(old || {}), ...r, ...unpay(pm)}); say(`Saved ${money(v.amt)} expense.`); }, {del: old ? () => delRec('exp', old.id) : null});
+}
+/* a purchase is one amount from one supplier */
+const purAny = p => p.gstOn || p.items.length > 1 || num(p.oth) || num(p.items[0]?.q) !== 1 ? purForm(p) : buyForm(p);
+function buyForm(old, sup = '') {
+  const pid = old && 'pur-' + old.id, now = pid && REC.spay?.[pid];
+  form(old ? 'Edit purchase' : 'New purchase', [{k: 'sup', l: 'Supplier', v: old?.sup || sup, req: 1, list: names('s'), ro: !!sup}, {k: 'amt', l: 'Purchase amount (₹)', t: 'num', v: old ? purTot(old).grand : '', req: 1, half: 1}, DATE(old?.date), {k: 'desc', l: 'Items (optional)', v: old ? old.items[0].n.replace(/^Purchase$/, '') : '', ph: 'e.g. MCCB, busbar'}, {k: 'no', l: 'Bill number (optional)', v: old?.no}, {k: 'paid', l: 'Paid now (₹)', t: 'num', v: now?.amt || '', ph: '0', half: 1}, {k: 'pm', l: 'Paid by', t: 'sel', raw: payOpts(now ? `${now.mode}|${accOf(now)}` : ''), half: 1}, {k: 'att', t: 'file', v: old?.att}],
+  async v => { const s = known('s', v.sup), d = v.no && recs('pur').find(x => x.id !== old?.id && ckey(x.sup) === ckey(s) && ckey(x.no) === ckey(v.no)); if (d) { say(`Bill ${v.no} from ${s} is already entered (${dmy(d.date)}).`); return false; }
+    if (v.paid < 0 || v.paid > v.amt) { say('Paid now cannot be more than the purchase amount.'); return false; }
+    const x = putRec('pur', {...(old || {}), sup: s, no: v.no, date: v.date, gstOn: false, igst: false, oth: 0, items: [{n: v.desc || 'Purchase', q: 1, u: 'Nos', p: v.amt, g: 0}], att: await attach(v.att, old?.att)}), id = 'pur-' + x.id; if (v.paid > 0 || now) putRec('spay', {...(now || {vno: nextV('PV')}), id, to: s, date: now?.date || v.date, amt: v.paid, ...unpay(v.pm), pur: x.id, note: now?.note || ''});
+    for (const p of recs('spay')) if (p.pur === x.id && p.id !== id && ckey(p.to) !== ckey(s)) putRec('spay', {...p, to: s}); say(`Saved purchase of ${money(v.amt)}.`); },
+  {ask: 'Delete this purchase? Any payment made for it stays in the supplier ledger.', del: old ? () => delRec('pur', old.id) : null});
 }
 function purForm(old, sup = '') {
   let P = old ? JSON.parse(JSON.stringify(old)) : {gstOn: true, igst: false, items: [{n: '', h: '', q: 1, u: 'Nos', p: '', g: num(CO.gstRate || 18), stk: true}]}; const pid = old && 'pur-' + old.id, now = pid && REC.spay?.[pid];
@@ -932,23 +953,25 @@ function stkForm(s) { const x = s?.rec || {}; form(s ? 'Edit stock item' : 'New 
 function smvForm(s) { form(`${s.name} · ${s.qty} ${s.unit} in stock`, [{k: 't', l: 'What happened', t: 'sel', o: [['out', 'Used for a job'], ['in', 'Returned or added']]}, {k: 'q', l: `Quantity (${esc(s.unit)})`, req: 1, half: 1}, DATE(), {k: 'note', l: 'Job or reason', ph: 'e.g. Riyas meter panel'}], v => { const q = num(v.q); if (!(q > 0)) { say('Type the quantity.'); return false; } if (v.t === 'out' && q > s.qty && !confirm(`Only ${s.qty} ${s.unit} in stock. Save anyway?`)) return false; putRec('smv', {...v, q, name: s.name}); say('Saved.'); }); }
 
 /* ================= screens ================= */
-let SCR = 'home', LCUR = '', LSIDE = 'c', RCUR = '', ACUR = '', KCUR = '', LPER = {k: 'all', from: '', to: ''}, LQ = '', LOGROWS = [], USERS = [];
+let LVIEW = 'l', SCR = 'home', LCUR = '', LSIDE = 'c', RCUR = '', ACUR = '', KCUR = '', LPER = {k: 'all', from: '', to: ''}, LQ = '', LOGROWS = [], USERS = [];
 const rs = n => (r2(n) < 0 ? '−₹' : '₹') + Math.abs(r2(n)).toLocaleString('en-IN', {maximumFractionDigits: 2, minimumFractionDigits: Math.abs(r2(n)) % 1 ? 2 : 0});
 const btn = (a, l, c = '') => `<button type="button" class="${c}" data-a="${esc(a)}">${l}</button>`;
 const head = (t, back, right = '') => `<p style="margin:0 0 6px">${back ? btn(back[0], '← ' + back[1], 'x nav') : ''}</p><div class="hd"><h2>${esc(t)}</h2>${right}</div>`;
 const line = (l, v, a, c = '') => `<button type="button" class="kl ${c}" ${a ? `data-a="${esc(a)}"` : 'tabindex="-1" style="cursor:default"'}><span>${l}</span><b class="${v < 0 ? 'neg' : ''}">${rs(v)}</b></button>`;
-const TABOF = {home: 'home', led: 'led', make: 'make', hist: 'hist'};
+const TABOF = v => v === 'home' || v === 'exp' ? v : v === 'hist' ? (SF === 'i' ? 'inv' : 'quo') : v === 'make' ? (Q.type === 'i' ? 'inv' : 'quo') : v === 'led' ? (LSIDE === 's' ? 'sup' : 'cus') : '';
 function go(v) {
-  $('toast').hidden = true; const scr = !['make', 'hist', 'set'].includes(v); if (scr) SCR = v; document.body.dataset.v = scr ? 'scr' : v; const tab = TABOF[v] || 'more';
+  $('toast').hidden = true; const scr = !['make', 'hist', 'set'].includes(v); if (scr) SCR = v; document.body.dataset.v = scr ? 'scr' : v; if (v === 'hist' && SF === 'a') SF = 'q'; const tab = TABOF(v);
   for (const b of $('tabs').children) { if (b.dataset.v === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   if (v === 'hist') savedList(); else if (v === 'set') setUI(); else draw(); window.scrollTo({top: 0}); mark();
 }
 /* the phone's back button returns to the screen before */
-let popping = false; const HV = () => ({v: document.body.dataset.v === 'scr' ? SCR : document.body.dataset.v, LCUR, LSIDE, RCUR, ACUR, KCUR}), same = s => s && JSON.stringify(s) === JSON.stringify(HV());
+let popping = false; const HV = () => ({v: document.body.dataset.v === 'scr' ? SCR : document.body.dataset.v, SF, LCUR, LSIDE, RCUR, ACUR, KCUR}), same = s => s && JSON.stringify(s) === JSON.stringify(HV());
 function mark(first) { if (popping) return; try { if (first || !history.state) history.replaceState(HV(), ''); else if (!same(history.state)) history.pushState(HV(), ''); } catch {} }
-addEventListener('popstate', e => { if (!$('sheet').hidden) return closeSheet(); if (!$('pick').hidden) { $('pick').hidden = true; return; } const s = e.state; if (!s) return; if (same(s)) return history.back(); ({LCUR, LSIDE, RCUR, ACUR, KCUR} = s); popping = true; go(s.v); popping = false; });
-$('tabs').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; const v = b.dataset.v; if (v === 'led') LCUR = ''; go(v); if (v === 'make' && !hasContent()) pick(); };
-$('setCard').addEventListener('click', e => { if (e.target.closest('[data-go]')) go('more'); });
+addEventListener('popstate', e => { if (!$('sheet').hidden) return closeSheet(); if (!$('pick').hidden) { $('pick').hidden = true; return; } const s = e.state; if (!s) return; if (same(s)) return history.back(); ({SF, LCUR, LSIDE, RCUR, ACUR, KCUR} = s); popping = true; go(s.v); popping = false; });
+$('tabs').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; const v = b.dataset.v; LQ = ''; LCUR = '';
+  if (v === 'quo' || v === 'inv') { SF = v === 'inv' ? 'i' : 'q'; $('histQ').value = ''; go('hist'); } else if (v === 'cus' || v === 'sup') { LSIDE = v === 'sup' ? 's' : 'c'; go('led'); } else go(v); };
+$('setCard').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) ACT.go(b.dataset.go); });
+$('gear').onclick = () => go('set');
 function draw() {
   if (document.body.dataset.v === 'hist') return savedList(); if (document.body.dataset.v !== 'scr') return;
   const el = $('scr'), a = document.activeElement, id = el.contains(a) ? a.id : '', at = id && a.selectionStart;
@@ -964,14 +987,13 @@ const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct
 function months(n) { const o = [], d = new Date(); for (let i = n - 1; i >= 0; i--) { const a = new Date(d.getFullYear(), d.getMonth() - i, 1); o.push({from: iso(a), to: iso(new Date(a.getFullYear(), a.getMonth() + 1, 0)), l: MON[a.getMonth()], full: `${MON[a.getMonth()]} ${a.getFullYear()}`}); } return o; }
 const short = n => n >= 1e7 ? r2(n / 1e7) + 'Cr' : n >= 1e5 ? +(n / 1e5).toFixed(1) + 'L' : n >= 1000 ? +(n / 1000).toFixed(1) + 'k' : String(Math.round(n));
 function chart() {
-  const M = months(6).map(m => { const p = profit(m); return {...m, s: p.sale, c: r2(p.pc + p.ec), net: p.net}; }), top = Math.max(1, ...M.flatMap(m => [m.s, m.c]));
-  if (!M.some(m => m.s || m.c)) return '<div class="scard"><h3>Sales and costs</h3><p style="margin:0;color:var(--mute)">The chart shows here once there is a sale or a cost in the last six months.</p></div>';
+  const M = months(6).map(m => ({...m, s: sum(sales(m), x => x.grand), r: sum(PAY.filter(p => p.k !== 'open' && inP(p.date, m)), p => num(p.amt)), p: sum(buys(m), x => x.grand), e: sum(exps(m), x => num(x.amt))})).map(m => ({...m, c: r2(m.p + m.e)})), top = Math.max(1, ...M.flatMap(m => [m.s, m.c]));
   const p10 = 10 ** Math.floor(Math.log10(top)), mx = [1, 2, 2.5, 5, 10].map(k => k * p10).find(v => v >= top), W = 340, H = 170, L = 34, B = 22, ih = H - B - 14, y = v => 14 + ih * (1 - Math.max(0, v) / mx), sw = (W - L) / 6, bw = 14;
   const bar = (x, v, col) => { const h = 14 + ih - y(v); if (h < .5) return ''; const r = Math.min(4, h); return `<path d="M${x} ${14 + ih}v${-(h - r)}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}v${h - r}z" fill="${col}"/>`; };
-  return `<div class="scard"><h3>Sales and costs, last 6 months</h3><div class="lgd"><span><i style="background:#2a62a8"></i>Sales</span><span><i style="background:#E8710A"></i>Purchases + expenses</span></div>
+  return `<div class="scard"><h3>Monthly summary</h3><div class="lgd"><span><i style="background:#2a62a8"></i>Sales</span><span><i style="background:#E8710A"></i>Purchases + expenses</span></div>
   <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sales and costs for the last six months. The table below has the numbers.">${[0, .5, 1].map(k => `<line x1="${L}" x2="${W}" y1="${y(mx * k)}" y2="${y(mx * k)}" stroke="#dfe4eb"/><text x="${L - 5}" y="${y(mx * k) + 3.5}" text-anchor="end" font-size="10" fill="#5b6778">${short(mx * k)}</text>`).join('')}
-  ${M.map((m, i) => { const x = L + sw * i + (sw - bw * 2 - 2) / 2; return `<g data-a="bar:${esc(m.full)} · Sales ${rs(m.s)} · Costs ${rs(m.c)} · Profit ${rs(m.net)}" style="cursor:pointer"><rect x="${L + sw * i}" y="0" width="${sw}" height="${H}" fill="transparent"/>${bar(x, m.s, '#2a62a8')}${bar(x + bw + 2, m.c, '#E8710A')}<text x="${L + sw * i + sw / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#1b2433">${m.l}</text></g>`; }).join('')}</svg></div><div class="tip" id="tip">Tap a month to see its amounts.</div>
-  <details><summary>Show as a table</summary><div class="rt"><table><tr><th>Month</th><th class="r">Sales</th><th class="r">Costs</th><th class="r">Profit</th></tr>${M.map(m => `<tr><td>${m.full}</td><td class="r">${rs(m.s)}</td><td class="r">${rs(m.c)}</td><td class="r">${rs(m.net)}</td></tr>`).join('')}</table></div></details></div>`;
+  ${M.map((m, i) => { const x = L + sw * i + (sw - bw * 2 - 2) / 2; return `<g data-a="bar:${esc(m.full)} · Sales ${rs(m.s)} · Spent ${rs(m.c)}" style="cursor:pointer"><rect x="${L + sw * i}" y="0" width="${sw}" height="${H}" fill="transparent"/>${bar(x, m.s, '#2a62a8')}${bar(x + bw + 2, m.c, '#E8710A')}<text x="${L + sw * i + sw / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#1b2433">${m.l}</text></g>`; }).join('')}</svg></div><div class="tip" id="tip">Tap a month to see its amounts.</div>
+  <div class="rt ms"><table><tr><th>Month</th><th class="r">Sales</th><th class="r">Received</th><th class="r">Purchase</th><th class="r">Expense</th></tr>${[...M].reverse().map(m => `<tr><td>${m.l}</td><td class="r">${rs(m.s)}</td><td class="r">${rs(m.r)}</td><td class="r">${rs(m.p)}</td><td class="r">${rs(m.e)}</td></tr>`).join('')}</table></div></div>`;
 }
 function catBars(E) {
   const g = {}; for (const x of E) g[x.cat] = r2((g[x.cat] || 0) + num(x.amt)); const L = Object.entries(g).sort((a, b) => b[1] - a[1]); if (!L.length) return ''; const mx = L[0][1];
@@ -988,7 +1010,7 @@ const owed = side => { let a = 0, b = 0; for (const c of parties(side).values())
 const typeBal = t => { const M = moves(); return sum(ACCS().filter(a => (a.type === 'cash') === (t === 'cash')), a => accBal(a.id, M)); };
 
 /* ---------- ledger pages ---------- */
-const tiles = (side, c) => `<div class="lsum"><div class="lb">${side === 's' ? 'TOTAL BILLS' : 'TOTAL WORK'}<b>${rs(c.dr)}</b></div><div class="lr">${side === 's' ? 'PAID' : 'RECEIVED'}<b>${rs(c.cr)}</b></div><div class="${c.bal < 0 ? 'la' : 'ld'}">${c.bal < 0 ? 'EXTRA PAID' : side === 's' ? 'TO PAY' : 'BALANCE'}<b>${rs(Math.abs(c.bal))}</b></div></div>`;
+const tiles = (side, c) => `<div class="lsum"><div class="lb">${side === 's' ? 'TOTAL BILLS' : 'TOTAL WORK'}<b>${rs(c.dr)}</b></div><div class="lr">${side === 's' ? 'PAID' : 'RECEIVED'}<b>${rs(c.cr)}</b></div><div class="${c.bal < 0 ? 'la' : 'ld'}">${c.bal < 0 ? 'EXTRA PAID' : 'PENDING'}<b>${rs(Math.abs(c.bal))}</b></div></div>`;
 function ledRows(c) {   // rows of the chosen period, with the balance brought forward
   const P = period(LPER); if (!P.from && !P.to) return {rows: c.rows, dr: c.dr, cr: c.cr, bal: c.bal, P};
   const before = c.rows.filter(r => P.from && (r.ob ? !r.d || r.d < P.from : r.d < P.from)), rows = c.rows.filter(r => !before.includes(r) && (!P.to || r.d <= P.to)), bf = before.length ? before[before.length - 1].bal : 0;
@@ -997,41 +1019,39 @@ function ledRows(c) {   // rows of the chosen period, with the balance brought f
 }
 function ledList() {
   const all = [...parties(LSIDE).values()].sort((a, b) => b.bal - a.bal || a.name.localeCompare(b.name)), f = ckey(LQ), L = all.filter(c => !f || c.k.includes(f) || String(c.phone).includes(f)), S = LSIDE === 's';
-  return `<div class="hd"><h2>Ledger</h2>${btn('party:', S ? '+ New supplier' : '+ New customer', 'pri')}</div>
-  <div class="seg"><button type="button" data-a="side:c" aria-pressed="${!S}">Customers</button><button type="button" data-a="side:s" aria-pressed="${S}">Suppliers</button></div>
+  return `<div class="hd"><h2>${S ? 'Suppliers' : 'Customers'}</h2>${btn('party:', S ? '+ New supplier' : '+ New customer', 'pri')}</div>
+  <div class="sbtn">${S ? btn('buy:', '+ Purchase') + btn('spay:', 'Payment made') : btn('new:i', '+ Invoice') + btn('pay:', 'Payment received')}</div>
   ${tiles(LSIDE, {dr: sum(all, c => c.dr), cr: sum(all, c => c.cr), bal: sum(all, c => c.bal)})}
   <label style="margin-bottom:10px">Find<input id="lq" type="search" value="${esc(LQ)}" placeholder="Name or mobile" autocomplete="off"></label>
-  <div style="display:grid;gap:8px">${L.map(c => `<button type="button" class="lc ${c.bal > 0 ? '' : c.bal < 0 ? 'a' : 'z'}" data-a="open:${esc(c.k)}"><b>${esc(c.name)}</b><span class="lcr"><span>${S ? 'Bills' : 'Work'} ${rs(c.dr)}</span><span class="cg">${S ? 'Paid' : 'Received'} ${rs(c.cr)}</span><span class="${c.bal > 0 ? 'cr' : c.bal < 0 ? 'cb' : 'cg'}">${c.bal > 0 ? (S ? 'To pay ' : 'Balance ') + rs(c.bal) : c.bal < 0 ? 'Extra ' + rs(-c.bal) : c.rows.length ? 'Settled' : 'No entries yet'}</span></span></button>`).join('') || `<p style="margin:0;color:var(--mute)">${all.length ? 'No one with that name.' : S ? 'No suppliers yet. Add one, or enter a purchase.' : 'No customers yet. Add one, or make an invoice.'}</p>`}</div>`;
+  <div style="display:grid;gap:8px">${L.map(c => `<button type="button" class="lc ${c.bal > 0 ? '' : c.bal < 0 ? 'a' : 'z'}" data-a="open:${esc(c.k)}"><b>${esc(c.name)}</b><span class="lcr"><span>${S ? 'Bills' : 'Work'} ${rs(c.dr)}</span><span class="cg">${S ? 'Paid' : 'Received'} ${rs(c.cr)}</span><span class="${c.bal > 0 ? 'cr' : c.bal < 0 ? 'cb' : 'cg'}">${c.bal > 0 ? 'Pending ' + rs(c.bal) : c.bal < 0 ? 'Extra ' + rs(-c.bal) : c.rows.length ? 'Settled' : 'No entries yet'}</span></span></button>`).join('') || `<p style="margin:0;color:var(--mute)">${all.length ? 'No one with that name.' : S ? 'No suppliers yet. Add one, or enter a purchase.' : 'No customers yet. Add one, or make an invoice.'}</p>`}</div>`;
 }
 function ledOne(c) {
   const S = LSIDE === 's', R = ledRows(c), x = c.rec || {}, work = !S && c.rows.some(r => r.src === 'pay' && r.t === 'op'), inv = c.rows.some(r => r.t === 'inv');
-  return `${head(c.name, ['back', S ? 'All suppliers' : 'All customers'], btn('party:' + c.name, 'Edit', 'x nav'))}
+  return `${head(c.name, ['back', S ? 'Suppliers' : 'Customers'], btn('party:' + c.name, 'Edit', 'x nav'))}
   <p class="note" style="color:var(--mute);margin:-6px 0 12px">${[x.person, c.phone, c.gstin && 'GSTIN ' + c.gstin, !S && (c.gstin ? 'GST registered' : 'Unregistered'), x.cat].filter(Boolean).map(esc).join(' · ')}</p>
   ${tiles(LSIDE, c)}${work && inv && !S ? '<p class="warn" style="margin:0 0 10px;font-size:14px">This customer has both work amounts and invoices. If they are for the same job, delete the work amount so it is not counted twice.</p>' : ''}
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">${S ? btn('spay:' + c.name, 'Pay supplier', 'pri') + btn('pur:' + c.name, '+ Purchase') : btn('pay:' + c.name, 'Payment received', 'pri') + btn('work:' + c.name, '+ Work amount')}</div>
-  <p style="margin:0 0 10px">${btn('note:' + c.name, '+ Credit note, debit note, adjustment', 'x nav')}</p>
+  <div class="sbtn">${S ? btn('spay:' + c.name, 'Payment made', 'pri') + btn('buy:' + c.name, '+ Purchase') : btn('pay:' + c.name, 'Payment received', 'pri w') + btn('cinv:' + c.name, '+ Invoice') + btn('work:' + c.name, '+ Work amount')}</div>
+  ${S ? '' : `<div class="seg sm"><button type="button" data-a="lview:l" aria-pressed="${LVIEW === 'l'}">Ledger</button><button type="button" data-a="lview:i" aria-pressed="${LVIEW === 'i'}">Invoices</button></div>`}
+  ${!S && LVIEW === 'i' ? listCard(c.rows.filter(r => r.t === 'inv').reverse().map(r => item('row:doc|' + r.uid, `${esc(r.no)} ${pill(r.st)}`, dmy(r.d) + (r.left > 0 && r.paid > 0 ? ` · pending ${rs(r.left)}` : ''), rs(r.dr)))) : `
   ${perBar(LPER)}
   <div style="overflow-x:auto"><table class="lt2"><thead><tr><th>Date · particulars</th><th class="n">Amount</th><th class="n">Balance</th></tr></thead><tbody>${R.rows.map(r => `<tr class="${r.t === 'note' ? r.dr ? 'inv' : 'pay' : r.t}"${r.src || r.t === 'inv' ? ` data-a="row:${esc((r.src || 'doc') + '|' + (r.id || r.uid))}" style="cursor:pointer"` : ''}><td><b>${dmy(r.d)}</b><br>${esc(r.p)} ${r.t === 'inv' ? pill(r.st) : ''}</td><td class="n ${r.dr ? 'cr' : 'cg'}">${r.dr ? '+ ' + rs(r.dr) : '− ' + rs(r.cr)}</td><td class="n ${r.bal > 0 ? 'cr' : r.bal < 0 ? 'cb' : 'cg'}">${rs(Math.abs(r.bal))}${r.bal < 0 ? ' extra' : ''}</td></tr>`).join('') || '<tr><td colspan="3" style="color:var(--mute)">No entries in this period.</td></tr>'}</tbody></table></div>
   <p class="note" style="color:var(--mute);margin:8px 0">Tap an entry to open or change it.</p>
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">${btn('stmt:wa', 'WhatsApp', 'wa')}${btn('stmt:any', 'PDF')}${btn('stmt:print', 'Print')}</div>`;
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">${btn('stmt:wa', 'WhatsApp', 'wa')}${btn('stmt:any', 'PDF')}${btn('stmt:print', 'Print')}</div>`}`;
 }
 function openParty(side, name, no) { LSIDE = side; LCUR = ckey(name); go('led'); if (no) payForm(side, name, no); }
 function workForm(name, old) { form(old ? 'Edit work amount' : 'Total work amount', [{k: 'amt', l: 'Work amount (₹)', t: 'num', v: old?.amt || '', req: 1, half: 1}, DATE(old?.date), {k: 'note', l: 'Work (optional)', v: old?.note, ph: 'e.g. Meter panel'}, !old && {k: 'adv', l: 'Advance received (₹)', t: 'num', ph: '0', half: 1}, !old && {k: 'pm', l: 'Received by', t: 'sel', raw: payOpts(''), half: 1}, {t: 'html', html: '<p class="note" style="color:var(--mute);margin:0">Use this for work without an invoice. It counts as a non-GST sale.</p>'}],
   v => { putPay({...(old || {k: 'open', mode: '', inv: ''}), to: old?.to || name, date: v.date, amt: v.amt, note: v.note}); if (v.adv > 0) putPay({k: 'pay', to: name, date: v.date, amt: v.adv, ...unpay(v.pm), inv: '', note: 'Advance', vno: nextV('RV'), at: Date.now() + 1}); say('Saved.'); }, {del: old ? () => delPay(old.id) : null}); }
 
 /* ---------- simple lists ---------- */
-const listCard = rows => `<div class="kpi">${rows.join('') || '<div class="kl" style="cursor:default;color:var(--mute)">Nothing in this period.</div>'}</div>`;
+const listCard = rows => `<div class="kpi">${rows.join('') || '<div class="kl" style="cursor:default;color:var(--mute)">Nothing here yet.</div>'}</div>`;
 const item = (a, t, sub, v, c = '') => `<button type="button" class="kl" data-a="${esc(a)}"><span>${t}<small>${sub}</small></span><b class="${c}">${v}</b></button>`;
 const vno = n => String(n).replace(/\.0+$/, '');
 const SCREENS = {
   home() {
-    const P = period(), p = profit(P), c = owed('c'), s = owed('s'), bk = +localStorage.getItem('uq_bk') || 0;
-    return `<div class="quick">${btn('new:q', 'Quotation')}${btn('new:i', 'Invoice', 'pri')}${btn('pay:', 'Payment in')}${btn('exp:', 'Expense')}${btn('pur:', 'Purchase')}${btn('spay:', 'Pay supplier')}</div>${perBar()}
-    <div class="kpi top"><button type="button" data-a="rep:sales">Total sales<b>${rs(p.sale)}</b></button><button type="button" data-a="rep:pl">${p.net < 0 ? 'Loss' : 'Profit'}<b class="${p.net < 0 ? 'neg' : 'pos'}">${rs(Math.abs(p.net))}</b></button></div>
-    <div class="kpi">${line('GST sales', p.gs, 'rep:gsales')}${line('Non-GST sales', p.ng, 'rep:nsales')}${line('Total purchases', p.pc, 'rep:purch')}${line('Total expenses', p.ec, 'rep:exp')}</div>
-    <p class="note" style="color:var(--mute);margin:-6px 2px 14px">${P.label}. Sales are without GST${p.outGst ? ` (GST collected ${rs(p.outGst)})` : ''}. ${CO.itc === '1' ? 'Costs are without GST.' : 'Costs include the GST paid.'}</p>
-    <div class="kpi"><div class="kl" style="font-weight:700;color:var(--navy);cursor:default">Money today</div>${line('Customer receivables', c.due, 'goled:c')}${line('Supplier payables', s.due, 'goled:s')}${line('Total outstanding<small>To receive, less to pay</small>', r2(c.due - s.due), 'rep:cout')}${line('Cash balance', typeBal('cash'), 'go:bank')}${line('Bank balance', typeBal('bank'), 'go:bank')}</div>
-    ${chart()}${catBars(p.E)}${recent()}${isAdmin() && SAVED.length && Date.now() - bk > 30 * 864e5 ? `<p class="warn" style="margin:0 0 14px">${bk ? 'The last backup is over a month old.' : 'No backup saved yet.'} ${btn('go:backup', 'Save a backup', 'x nav')}</p>` : ''}`;
+    const P = period(), c = owed('c'), s = owed('s');
+    return `<div class="sbtn">${btn('new:q', '+ Quotation')}${btn('new:i', '+ Invoice', 'pri')}${btn('pay:', 'Payment received')}${btn('exp:', '+ Expense')}</div>${perBar()}
+    <div class="kpi top four"><button type="button" data-a="list:i">Total sales<b>${rs(sum(sales(P), x => x.grand))}</b></button><button type="button" data-a="go:exp">Total expenses<b>${rs(sum(exps(P), x => num(x.amt)))}</b></button><button type="button" data-a="goled:c">Customer pending<b class="${c.due ? 'neg' : ''}">${rs(c.due)}</b></button><button type="button" data-a="goled:s">Supplier pending<b class="${s.due ? 'neg' : ''}">${rs(s.due)}</b></button></div>
+    <p class="note" style="color:var(--mute);margin:-6px 2px 14px">Sales and expenses are for the chosen period. Pending is up to today.</p>${chart()}`;
   },
   led() { const c = LCUR && parties(LSIDE).get(LCUR); return `<section class="card">${c ? ledOne(c) : ledList()}</section>`; },
   more() {
@@ -1039,7 +1059,7 @@ const SCREENS = {
     return `<div class="hd"><h2>More</h2></div><div class="menu">${b('pur', 'Purchases', 'Supplier bills')}${b('exp', 'Expenses', 'Labour, fuel, rent')}${b('bank', 'Cash and bank', 'Balances, transfers')}${b('stk', 'Stock', 'Quantity and value')}${b('rep', 'Reports', 'PDF and Excel')}${b('set', 'Company settings', 'GST, bank, numbers')}${isAdmin() ? b('users', 'Users', 'Admin, accountant') : ''}${b('log', 'Activity log', 'Who changed what')}${b('backup', 'Backup', bk ? 'Last: ' + dmy(iso(new Date(bk))) : 'Not saved yet')}</div>`;
   },
   pur() { const L = buys(period()).filter(x => x.id).reverse(), st = invState('s'); return `${head('Purchases', ['go:more', 'More'], btn('pur:', '+ New purchase', 'pri'))}${perBar()}<div class="kpi">${line('Total purchases (with GST)', sum(L, x => x.grand))}</div>${listCard(L.map(x => item('row:pur|' + x.id, `${esc(x.to)} ${pill(st.get(x.id)?.st || 'Unpaid')}`, `${dmy(x.d)}${x.no ? ' · Bill ' + esc(x.no) : ''}${REC.pur[x.id].att ? ' · 📎' : ''}`, rs(x.grand))))}`; },
-  exp() { const L = exps(period()).reverse(); return `${head('Expenses', ['go:more', 'More'], btn('exp:', '+ New expense', 'pri'))}${perBar()}<div class="kpi">${line('Total expenses', sum(L, x => num(x.amt)))}</div>${listCard(L.map(x => item('row:exp|' + x.id, esc(x.cat), `${dmy(x.date)}${x.desc ? ' · ' + esc(x.desc) : ''}${x.payee ? ' · ' + esc(x.payee) : ''} · ${esc(x.mode || 'Cash')}${x.att ? ' · 📎' : ''}`, rs(x.amt))))}${catBars(L)}`; },
+  exp() { const L = exps(period()).reverse(); return `<div class="hd"><h2>Expenses</h2>${btn('exp:', '+ New expense', 'pri')}</div>${perBar()}<div class="kpi">${line('Total expenses', sum(L, x => num(x.amt)))}</div>${listCard(L.map(x => item('row:exp|' + x.id, esc(x.cat), `${dmy(x.date)}${x.desc ? ' · ' + esc(x.desc) : ''}${x.payee ? ' · ' + esc(x.payee) : ''} · ${esc(x.mode || 'Cash')}${x.att ? ' · 📎' : ''}`, rs(x.amt))))}${catBars(L)}`; },
   bank() { const M = moves(); return `${head('Cash and bank', ['go:more', 'More'], btn('acc:', '+ Account', 'x nav'))}<div class="kpi">${ACCS().map(a => item('account:' + a.id, esc(a.name), 'Tap to see entries', rs(accBal(a.id, M)))).join('')}</div><div class="menu">${btn('pay:', 'Payment received')}${btn('spay:', 'Pay supplier')}${btn('xfer:', 'Move money<small>Cash to bank, bank to cash</small>')}${btn('exp:', 'New expense')}</div><p class="note" style="color:var(--mute)">Set the opening balance of each account once: tap the account, then Edit.</p>`; },
   account() {
     const a = ACCS().find(x => x.id === ACUR) || ACCS()[0], P = period(), M = moves().filter(m => m.acc === a.id), on = id => REC.rec?.[a.id + '|' + id]?.on; let b = r2(num(a.ob) + sum(M.filter(m => P.from && m.d < P.from), m => m.in - m.out)); const op = b;
@@ -1052,9 +1072,9 @@ const SCREENS = {
   sone() { const s = stock().find(x => x.k === KCUR); if (!s) return SCREENS.stk(); return `${head(s.name, ['go:stk', 'Stock'], btn('stk:' + s.k, 'Edit', 'x nav'))}<div class="kpi"><div class="kl"><span>In stock</span><b>${s.qty} ${esc(s.unit)}</b></div>${line('Average purchase rate', s.rate)}${line('Stock value', s.val)}</div><p>${btn('smv:' + s.k, 'Used or returned', 'pri')}</p>${listCard(s.mv.map(m => `<button type="button" class="kl" ${m.id ? `data-a="dsmv:${esc(m.id)}"` : 'tabindex="-1" style="cursor:default"'}><span>${esc(m.p)}<small>${dmy(m.d)}</small></span><b class="${m.q < 0 ? 'neg' : 'pos'}">${m.q > 0 ? '+' : '−'}${Math.abs(m.q)}</b></button>`))}`; },
   rep() { return `${head('Reports', ['go:more', 'More'])}<div class="menu">${Object.entries(REPS).map(([k, r]) => btn('rep:' + k, r.t)).join('')}</div>`; },
   rone() { const r = report(RCUR), P = period(); return `${head(r.title, ['go:rep', 'All reports'])}${REPS[RCUR].now ? '' : perBar()}<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">${btn('rfile:pdf', 'PDF', 'pri')}${btn('rfile:xlsx', 'Excel')}${btn('rfile:print', 'Print')}</div><div class="rt"><table><tr>${r.cols.map(c => `<th class="${c.n ? 'r' : ''}">${c.l}</th>`).join('')}</tr>${r.rows.map(w => `<tr${w.b ? ' class="tt"' : ''}>${r.cols.map((c, i) => `<td class="${c.n ? 'r' : ''}">${esc(cell(c, w[i]))}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${r.cols.length}">Nothing in this period.</td></tr>`}${r.total && r.rows.length ? `<tr class="tt">${r.cols.map((c, i) => `<td class="${c.n ? 'r' : ''}">${esc(cell(c, r.total[i]))}</td>`).join('')}</tr>` : ''}</table></div>${r.note ? `<p class="note" style="color:var(--mute)">${esc(r.note)}</p>` : ''}`; },
-  users() { return `${head('Users', ['go:more', 'More'], btn('adduser', '+ Add user', 'pri'))}<div class="kpi">${USERS.map(u => item('user:' + u.email, esc(u.email), u.email === USER?.email ? 'You' : 'Tap to change', u.role === 'admin' ? 'Admin' : 'Accountant')).join('') || '<div class="kl" style="cursor:default">Loading…</div>'}</div><p class="note" style="color:var(--mute)">An accountant can add and edit entries. Only an admin can delete, cancel invoices, change company settings or manage users. After you add an e-mail, that person opens the app, types the same e-mail with a new password, and taps Create account.</p>`; },
-  log() { return `${head('Activity log', ['go:more', 'More'])}<div class="kpi">${LOGROWS.map((r, i) => item('lrow:' + i, `${{add: 'Added', edit: 'Changed', delete: 'Deleted', restore: 'Restored'}[r.action]} ${esc(logName(r))}`, `${new Date(r.at).toLocaleString('en-IN', {day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'})} · ${esc(r.by_email || 'system')}`, '›')).join('') || '<div class="kl" style="cursor:default">Loading…</div>'}</div>${LOGROWS.length && LOGROWS.length % 100 === 0 ? btn('logmore', 'Show older') : ''}`; },
-  backup() { return `${head('Backup', ['go:more', 'More'])}<div class="scard"><h3>Save a copy of everything</h3><p style="margin:0 0 12px">Your data is kept in the online database. Save a copy to your phone, e-mail or Drive once a month as well.</p><div style="display:grid;gap:8px">${btn('bk:json', 'Full backup file', 'pri')}${btn('bk:xlsx', 'All data in Excel')}</div></div>`; }
+  users() { return `${head('Users', ['go:set', 'Settings'], btn('adduser', '+ Add user', 'pri'))}<div class="kpi">${USERS.map(u => item('user:' + u.email, esc(u.email), u.email === USER?.email ? 'You' : 'Tap to change', u.role === 'admin' ? 'Admin' : 'Accountant')).join('') || '<div class="kl" style="cursor:default">Loading…</div>'}</div><p class="note" style="color:var(--mute)">An accountant can add and edit entries. Only an admin can delete, cancel invoices, change company settings or manage users. After you add an e-mail, that person opens the app, types the same e-mail with a new password, and taps Create account.</p>`; },
+  log() { return `${head('Activity log', ['go:set', 'Settings'])}<div class="kpi">${LOGROWS.map((r, i) => item('lrow:' + i, `${{add: 'Added', edit: 'Changed', delete: 'Deleted', restore: 'Restored'}[r.action]} ${esc(logName(r))}`, `${new Date(r.at).toLocaleString('en-IN', {day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'})} · ${esc(r.by_email || 'system')}`, '›')).join('') || '<div class="kl" style="cursor:default">Loading…</div>'}</div>${LOGROWS.length && LOGROWS.length % 100 === 0 ? btn('logmore', 'Show older') : ''}`; },
+  backup() { return `${head('Backup', ['go:set', 'Settings'])}<div class="scard"><h3>Save a copy of everything</h3><p style="margin:0 0 12px">Your data is kept in the online database. Save a copy to your phone, e-mail or Drive once a month as well.</p><div style="display:grid;gap:8px">${btn('bk:json', 'Full backup file', 'pri')}${btn('bk:xlsx', 'All data in Excel')}</div></div>`; }
 };
 const logName = r => { const d = (r.new_data || r.old_data || {}), x = d.data || {}, a = d.amount ?? d.grand, [k] = String(r.key).split('|'); const n = r.tbl === 'quotations' ? `${{q: 'quotation', i: 'invoice', m: 'material list'}[k] || ''} ${d.no}` : r.tbl === 'payments' ? `${x.k === 'open' ? 'work amount' : 'payment'} · ${x.to || ''}` : r.tbl === 'company' ? 'company settings' : r.tbl === 'members' ? `user ${r.key}` : `${{cust: 'customer', sup: 'supplier', pur: 'purchase', exp: 'expense', spay: 'supplier payment', note: 'note', acc: 'account', xfer: 'transfer', stk: 'stock item', smv: 'stock entry', rec: 'bank tick'}[k] || k} ${x.name || x.sup || x.to || x.cat || ''}`; return n + (num(a) ? ` · ${rs(num(a))}` : ''); };
 
@@ -1062,13 +1082,13 @@ const logName = r => { const d = (r.new_data || r.old_data || {}), x = d.data ||
 const need = () => { if (!SB || !USER || !navigator.onLine) { say('This needs the internet.'); return false; } return true; };
 const ACT = {
   go(v) { LQ = ''; go(v); if (v === 'users') loadUsers(); if (v === 'log') { LOGROWS = []; loadLog(); } }, back() { LCUR = ''; go('led'); }, bar(t) { $('tip').textContent = t; }, side(s) { LSIDE = s; LQ = ''; draw(); }, goled(s) { LSIDE = s; LCUR = ''; go('led'); }, open(k) { LCUR = k; LQ = ''; go('led'); },
-  new(t) { start(t); }, pay(n) { payForm('c', n); }, spay(n) { payForm('s', n); }, work(n) { workForm(n); }, note(n) { noteForm(LSIDE, n); }, party(n) { partyForm(LSIDE, n); }, pur(n) { purForm(null, n); }, exp() { expForm(); }, acc(id) { accForm(id && ACCS().find(a => a.id === id)); }, xfer() { xferForm(); }, account(id) { ACUR = id; go('account'); },
+  new(t) { start(t); }, list(t) { SF = t; go('hist'); }, lview(v) { LVIEW = v; draw(); }, cinv(n) { if (!convert('i', null)) return; const c = customers().find(x => ckey(x.to) === ckey(n)); if (c) useCustomer(c); else { Q.to = n; $('to').value = n; update(); } go('make'); }, buy(n) { buyForm(null, n); }, pay(n) { payForm('c', n); }, spay(n) { payForm('s', n); }, work(n) { workForm(n); }, note(n) { noteForm(LSIDE, n); }, party(n) { partyForm(LSIDE, n); }, pur(n) { purForm(null, n); }, exp() { expForm(); }, acc(id) { accForm(id && ACCS().find(a => a.id === id)); }, xfer() { xferForm(); }, account(id) { ACUR = id; go('account'); },
   stk(k) { stkForm(k && stock().find(s => s.k === k)); }, sone(k) { KCUR = k; go('sone'); }, smv(k) { smvForm(stock().find(s => s.k === k)); }, dsmv(id) { if (isAdmin() && confirm('Delete this stock entry?')) { delRec('smv', id); draw(); } },
   row(v) { const i = v.indexOf('|'), src = v.slice(0, i), id = v.slice(i + 1);
     if (src === 'doc') { const s = SAVED.find(x => uidOf(x.q) === id); if (s && leave()) { Q = norm(JSON.parse(JSON.stringify(s.q))); fill(); go('make'); } return; }
     if (src === 'pay') { const p = PAY.find(x => x.id === id); if (!p) return; if (p.k === 'open') return workForm(p.to, p); if (p.id.startsWith('inv-')) { const s = SAVED.find(x => 'inv-' + uidOf(x.q).replace(/\W/g, '_') === id); if (s && s.q.st !== 'cancel') return withDoc(s, p); } payForm('c', p.to, '', p); return voucher(p, 'c'); }
-    if (src === 'spay') { const p = REC.spay?.[id]; if (!p) return; if (id.startsWith('pur-') && REC.pur?.[p.pur]) return purForm(REC.pur[p.pur]); payForm('s', p.to, '', p); return voucher(p, 's'); }
-    if (src === 'pur') { purForm(REC.pur[id]); return billLink(REC.pur[id].att); } if (src === 'exp') { expForm(REC.exp[id]); return billLink(REC.exp[id].att); } if (src === 'xfer') return xferForm(REC.xfer[id]);
+    if (src === 'spay') { const p = REC.spay?.[id]; if (!p) return; if (id.startsWith('pur-') && REC.pur?.[p.pur]) return purAny(REC.pur[p.pur]); payForm('s', p.to, '', p); return voucher(p, 's'); }
+    if (src === 'pur') { purAny(REC.pur[id]); return billLink(REC.pur[id].att); } if (src === 'exp') { expForm(REC.exp[id]); return billLink(REC.exp[id].att); } if (src === 'xfer') return xferForm(REC.xfer[id]);
     if (src === 'note') { const n = REC.note?.[id]; if (n && isAdmin()) { if (confirm(`Delete this ${money(num(n.amt))} entry?`)) { delRec('note', id); draw(); } } else say('Only an admin can delete this.'); } },
   mv(id) { const [k, i] = id.split(':'); ACT.row({p: 'pay', s: 'spay', e: 'exp', x: 'xfer'}[k] + '|' + i); },
   tick(id, el) { putRec('rec', {id: ACUR + '|' + id, on: el.checked}); draw(); },
@@ -1159,7 +1179,7 @@ $('mailB').onclick = async () => { const b = makePdf(); if (!b) return; const c 
   if (!NATIVE && !matchMedia('(pointer: coarse)').matches) { location.href = `mailto:${encodeURIComponent(c?.email || '')}?subject=${encodeURIComponent(`${DT[Q.type]} ${Q.no} - ${[CO.name1, CO.name2].join(' ')}`)}&body=${encodeURIComponent(`Dear ${Q.to},\n\nPlease find attached ${DT[Q.type].toLowerCase()} ${Q.no}.\n\n${CO.person || ''}\n${CO.phone || ''}`)}`; say('PDF saved. Attach it to the e-mail.'); } };
 
 /* ---------- company settings: logo and signature ---------- */
-function setUI() { const ro = !isAdmin(); $('setRO').hidden = !ro; for (const e of $('setCard').querySelectorAll('input,select,textarea')) e.disabled = ro; for (const k of CF) if (document.activeElement !== $('c_' + k)) $('c_' + k).value = CO[k] ?? ''; for (const [k, id] of [['logoImg', 'logoP'], ['signImg', 'signP']]) { $(id).hidden = !CO[k]; if (CO[k]) $(id).src = CO[k]; } }
+function setUI() { const ro = !isAdmin(); $('setRO').hidden = !ro; $('setUsers').hidden = ro; for (const e of $('setCard').querySelectorAll('input,select,textarea')) e.disabled = ro; for (const k of CF) if (document.activeElement !== $('c_' + k)) $('c_' + k).value = CO[k] ?? ''; for (const [k, id] of [['logoImg', 'logoP'], ['signImg', 'signP']]) { $(id).hidden = !CO[k]; if (CO[k]) $(id).src = CO[k]; } }
 let IMGK = ''; let LOGO0 = null;
 async function pics() { LOGO0 ??= await rasterSvg(SVGSRC.logo, 900, 1); IMG.logo = CO.logoImg || LOGO0; IMG.sign = CO.signImg || undefined; }
 const fitted = async (file, w, h) => { const im = await shrink(file, 1200), c = document.createElement('canvas'); c.width = w; c.height = h; const k = Math.min(w / im.width, h / im.height); c.getContext('2d').drawImage(im, (w - im.width * k) / 2, (h - im.height * k) / 2, im.width * k, im.height * k); return c.toDataURL('image/png'); };
@@ -1358,8 +1378,8 @@ $('acct').addEventListener('click', e => { const d = e.target.dataset; if (!d.fi
   const wait = () => new Promise(r => { const t = setInterval(() => { if (window.jspdf) { clearInterval(t); r(); } }, 50); });
   /* opening the app: unfinished work is kept as a draft and a fresh form is ready; unsaved edits to an issued document stay open */
   const s = hasContent() && savedOf(Q); let note = '';
-  if (hasContent() && (!s || s.q.draft || canon(s.q) === canon(Q))) { if (!s) { saveCurrent(false); note = `Your unfinished ${Q.no} is in History as a draft.`; } Q = freshQ('q', '', CO); Q.no = ''; Q.no = nextNumber('q'); Q.terms = termsFor('q'); }
-  else if (s) note = `${Q.no} has changes that are not saved. Open Create to save them.`;
+  if (hasContent() && (!s || s.q.draft || canon(s.q) === canon(Q))) { if (!s) { saveCurrent(false); note = `Your unfinished ${Q.no} is kept as a draft in the list.`; } Q = freshQ('q', '', CO); Q.no = ''; Q.no = nextNumber('q'); Q.terms = termsFor('q'); }
+  else if (s) note = `${Q.no} has changes that are not saved. Open it to save them.`;
   fill(); custList(); go('home'); mark(true); if (note) say(note);
   cloudStart();
   await wait();
