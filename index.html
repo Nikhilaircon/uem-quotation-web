@@ -175,7 +175,7 @@ body:not([data-v=make]) .wrap{grid-template-columns:minmax(0,1fr);max-width:820p
     </div>
     <div id="acct2" hidden style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"></div>
   </section>
-  <section class="card vw v-led" id="ledCard"><h2>Ledger · Payments &amp; balance</h2><div id="ledMain"><div class="lsum" id="ledSum"></div><label style="margin-bottom:10px">Find or add customer<input id="ledQ" type="search" placeholder="Type a name" autocomplete="off" list="custNames"></label><button type="button" class="pri" id="ledNew" hidden style="width:100%;margin-bottom:10px;background:#1f8a3b;border-color:#1f8a3b"></button><div class="saved" id="ledList"></div><p class="note" style="color:var(--mute)"><span class="cr">Red</span> = to collect · <span class="cg">Green</span> = settled · <span class="cb">Blue</span> = advance. Invoices add to a customer's balance when their PDF is saved. Tap a customer to add a payment.</p></div><div id="ledOne" hidden></div></section>
+  <section class="card vw v-led" id="ledCard"><h2>Ledger</h2><div id="ledMain"><div class="lsum" id="ledSum"></div><label style="margin-bottom:10px">Find or add customer<input id="ledQ" type="search" placeholder="Type a name" autocomplete="off" list="custNames"></label><button type="button" class="pri" id="ledNew" hidden style="width:100%;margin-bottom:10px;background:#1f8a3b;border-color:#1f8a3b"></button><div class="saved" id="ledList"></div><p class="note" style="color:var(--mute)"><span class="cr">Red</span> = balance to get · <span class="cg">Green</span> = fully paid · <span class="cb">Blue</span> = paid extra. Tap a customer to add a payment.</p></div><div id="ledOne" hidden></div></section>
   <section class="card vw v-hist" id="savedCard"><h2>History</h2><div class="seg sm" id="sfSeg" role="group" aria-label="Show"><button type="button" data-sf="a">All</button><button type="button" data-sf="q">Quotes</button><button type="button" data-sf="i">Invoices</button><button type="button" data-sf="m">Materials</button></div><div class="saved" id="saved"></div></section>
 </main>
 <aside class="side vw v-make"><div class="pv" id="pv" aria-label="Quotation preview"></div></aside>
@@ -613,8 +613,8 @@ function ledgerData() {
   return [...m.values()].sort((a, b) => b.bal - a.bal || a.name.localeCompare(b.name));
 }
 const rs = n => '₹' + (Number.isInteger(r2(n)) ? r2(n).toLocaleString('en-IN') : r2(n).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2}));
-const tiles = (b, g, d) => `<div class="lb">BILLED<b>${rs(b)}</b></div><div class="lr">RECEIVED<b>${rs(g)}</b></div>${d < 0 ? `<div class="la">ADVANCE<b>${rs(-d)}</b></div>` : `<div class="ld">TO COLLECT<b>${rs(d)}</b></div>`}`;
-const balTxt = b => b > 0 ? `<span class="cr">Due ${money(b)}</span>` : b < 0 ? `<span class="cb">Advance ${money(-b)}</span>` : '<span class="cg">✓ Settled</span>';
+const tiles = (b, g, d) => `<div class="lb">TOTAL WORK<b>${rs(b)}</b></div><div class="lr">RECEIVED<b>${rs(g)}</b></div>${d < 0 ? `<div class="la">EXTRA PAID<b>${rs(-d)}</b></div>` : `<div class="ld">BALANCE<b>${rs(d)}</b></div>`}`;
+const balTxt = b => b > 0 ? `<span class="cr">Balance ${money(b)}</span>` : b < 0 ? `<span class="cb">Extra paid ${money(-b)}</span>` : '<span class="cg">✓ Settled</span>';
 function ledger() {
   if (!$('ledList')) return;
   if (LCUR) return ledgerOne();
@@ -623,52 +623,63 @@ function ledger() {
   $('ledSum').innerHTML = tiles(sum('billed'), sum('got'), due);
   const typed = $('ledQ').value.trim().replace(/\s+/g, ' '), exact = all.some(c => c.k === ckey(typed));
   $('ledNew').hidden = !typed || exact; if (typed && !exact) $('ledNew').textContent = `+ Start ledger for “${typed}”`;
-  $('ledList').innerHTML = cs.length ? cs.map(c => `<button type="button" class="lc ${c.bal > 0 ? '' : c.bal < 0 ? 'a' : 'z'}" data-lc="${esc(c.k)}"><b>${esc(c.name)}</b><span class="lcr"><span>Billed ${money(c.billed)}</span><span class="cg">Received ${money(c.got)}</span>${balTxt(c.bal)}</span></button>`).join('')
+  $('ledList').innerHTML = cs.length ? cs.map(c => `<button type="button" class="lc ${c.bal > 0 ? '' : c.bal < 0 ? 'a' : 'z'}" data-lc="${esc(c.k)}"><b>${esc(c.name)}</b><span class="lcr"><span>Work ${money(c.billed)}</span><span class="cg">Received ${money(c.got)}</span>${balTxt(c.bal)}</span></button>`).join('')
     : `<p style="margin:0;color:var(--mute)">${all.length ? 'No customer with that name yet.' : 'No customers yet. Type a name above to start a ledger, or save an invoice PDF.'}</p>`;
 }
 function rowsOf(c) {
   const r = [...c.inv.map(s => ({d: s.q.date, t: 'inv', p: `Invoice ${s.q.no}`, dr: +s.grand || 0, cr: 0, at: s.at || 0})),
-    ...c.pay.map(p => p.k === 'open' ? {d: p.date, t: 'op', p: 'Amount due' + (p.note ? ' · ' + p.note : ''), dr: num(p.amt), cr: 0, id: p.id, at: p.at || 0}
+    ...c.pay.map(p => p.k === 'open' ? {d: p.date, t: 'op', p: 'Work amount' + (p.note ? ' · ' + p.note : ''), dr: num(p.amt), cr: 0, id: p.id, at: p.at || 0}
       : {d: p.date, t: 'pay', p: `Received · ${p.mode || 'Cash'}${p.inv ? ' · for ' + p.inv : ''}${p.note ? ' · ' + p.note : ''}`, dr: 0, cr: num(p.amt), id: p.id, at: p.at || 0})];
-  r.sort((a, b) => String(a.d).localeCompare(String(b.d)) || (a.t === 'pay') - (b.t === 'pay') || a.at - b.at);
+  r.sort((a, b) => String(a.d).localeCompare(String(b.d)) || a.at - b.at);
   let bal = 0; for (const x of r) { bal = r2(bal + x.dr - x.cr); x.bal = bal; }
   return r;
 }
 function ledgerOne() {
   const c = ledgerData().find(x => x.k === LCUR); if (!c) { LCUR = ''; $('ledOne').hidden = true; $('ledMain').hidden = false; return ledger(); }
   $('ledMain').hidden = true; $('ledOne').hidden = false;
-  const rows = rowsOf(c), open = c.inv.filter(s => s.q.no).map(s => s.q.no);
+  const rows = rowsOf(c), fresh = !c.inv.length && !c.pay.length;
   $('ledOne').innerHTML = `<p style="margin:0 0 10px"><button type="button" class="x" id="lBack" style="color:var(--navy)">← All customers</button></p>
-    <h2 style="margin:0 0 8px">${esc(c.name)}</h2><div class="lsum">${tiles(c.billed, c.got, c.bal)}</div>
-    <div class="lform"><div class="seg sm" id="lKind" role="group" aria-label="Entry"><button type="button" data-lk="pay" aria-pressed="true">Payment received</button><button type="button" data-lk="open" aria-pressed="false">Amount due (bill / old balance)</button></div>
-      <div class="g"><label>Date<input id="lDate" type="date" value="${today()}"></label><label>Amount (₹)<input id="lAmt" inputmode="decimal" placeholder="0"></label>
-      <label class="lpay">Mode<select id="lMode">${MODES.map(m => `<option>${m}</option>`).join('')}</select></label>
-      <label class="lpay">For invoice (optional)<select id="lInv"><option value="">—</option>${open.map(n => `<option>${esc(n)}</option>`).join('')}</select></label></div>
-      <label style="margin-top:10px">Note (optional)<input id="lNote" placeholder="e.g. Panel work, old balance, cheque no. 123456"></label>
-      <button type="button" class="pri" id="lSave" style="width:100%;margin-top:10px">Save payment</button></div>
-    <div style="overflow-x:auto"><table class="lt2"><thead><tr><th>Date · particulars</th><th class="n">Amount</th><th class="n">Balance</th><th></th></tr></thead><tbody>
-    ${rows.length ? rows.map(x => `<tr class="${x.t}"><td><b>${dmy(x.d)}</b><br>${esc(x.p)}</td><td class="n ${x.dr ? 'cr' : 'cg'}">${x.dr ? '+ ' + rs(x.dr) : '− ' + rs(x.cr)}</td><td class="n ${x.bal > 0 ? 'cr' : x.bal < 0 ? 'cb' : 'cg'}">${rs(Math.abs(x.bal))}${x.bal < 0 ? ' adv' : ''}</td><td>${x.id ? `<button type="button" class="x" data-ldel="${esc(x.id)}" aria-label="Delete entry">✕</button>` : ''}</td></tr>`).join('') : '<tr><td colspan="4" style="color:var(--mute)">No entries yet.</td></tr>'}
+    <h2 style="margin:0 0 8px">${esc(c.name)}</h2>${fresh ? '' : `<div class="lsum">${tiles(c.billed, c.got, c.bal)}</div>`}
+    ${fresh ? `<div class="lform"><h2 style="margin:0 0 10px">New work</h2>
+      <div class="g"><label>Total work amount (₹)<input id="lWork" inputmode="decimal" placeholder="0"></label><label>Advance received (₹)<input id="lAdv" inputmode="decimal" placeholder="0"></label></div>
+      <div class="g" style="margin-top:10px"><label>Date<input id="lDate" type="date" value="${today()}"></label><label>Paid by<select id="lMode">${MODES.map(m => `<option>${m}</option>`).join('')}</select></label></div>
+      <label style="margin-top:10px">Work (optional)<input id="lNote" placeholder="e.g. Meter panel"></label>
+      <button type="button" class="pri" id="lStart" style="width:100%;margin-top:10px">Save</button></div>`
+    : `<div class="lform"><h2 style="margin:0 0 10px" id="lHd">Add payment received</h2>
+      <div class="g"><label>Amount (₹)<input id="lAmt" inputmode="decimal" placeholder="0"></label><label>Date<input id="lDate" type="date" value="${today()}"></label>
+      <label class="lpay">Paid by<select id="lMode">${MODES.map(m => `<option>${m}</option>`).join('')}</select></label></div>
+      <label style="margin-top:10px">Note (optional)<input id="lNote" placeholder="e.g. cheque no. 123456"></label>
+      <button type="button" class="pri" id="lSave" style="width:100%;margin-top:10px;background:#1f8a3b;border-color:#1f8a3b">Save payment</button>
+      <p style="margin:8px 0 0;text-align:center"><button type="button" class="x" id="lMore" style="color:var(--navy)">+ Add more work amount</button></p></div>`}
+    ${fresh ? '' : `<div style="overflow-x:auto"><table class="lt2"><thead><tr><th>Date · particulars</th><th class="n">Amount</th><th class="n">Balance</th><th></th></tr></thead><tbody>
+    ${rows.length ? rows.map(x => `<tr class="${x.t}"><td><b>${dmy(x.d)}</b><br>${esc(x.p)}</td><td class="n ${x.dr ? 'cr' : 'cg'}">${x.dr ? '+ ' + rs(x.dr) : '− ' + rs(x.cr)}</td><td class="n ${x.bal > 0 ? 'cr' : x.bal < 0 ? 'cb' : 'cg'}">${rs(Math.abs(x.bal))}${x.bal < 0 ? ' extra' : ''}</td><td>${x.id ? `<button type="button" class="x" data-ldel="${esc(x.id)}" aria-label="Delete entry">✕</button>` : ''}</td></tr>`).join('') : '<tr><td colspan="4" style="color:var(--mute)">No entries yet.</td></tr>'}
     </tbody></table></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><button type="button" class="wa" id="lWa">WhatsApp statement</button><button type="button" class="pri" id="lPdf">Statement PDF</button></div>`;
-  let kind = 'pay'; if (!c.inv.length && !c.pay.length) setTimeout(() => setKind('open'), 0);
-  const setKind = k => { kind = k; for (const b of $('lKind').children) b.setAttribute('aria-pressed', String(b.dataset.lk === k));
-    for (const l of $('ledOne').querySelectorAll('.lpay')) l.hidden = k !== 'pay'; $('lSave').textContent = k === 'pay' ? 'Save payment' : 'Save amount due'; };
-  $('lKind').onclick = e => { const b = e.target.closest('[data-lk]'); if (b) setKind(b.dataset.lk); };
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><button type="button" class="wa" id="lWa">WhatsApp statement</button><button type="button" class="pri" id="lPdf">Statement PDF</button></div>`}`;
+  let kind = 'pay';
+  const addRec = (k, amt, extra = {}) => { const rec = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), k, to: c.name, date: $('lDate').value || today(), amt, mode: '', inv: '', note: '', at: Date.now(), by: USER?.email || '', ...extra};
+    PAY.push(rec); if (SB) PEND.p[rec.id] = {rec}; };
+  const done = m => { storePay(); if (SB) { storePend(); flush(); } ledgerOne(); say(m); };
+  if (fresh) $('lStart').onclick = () => {
+    const w = r2(num($('lWork').value)), adv = r2(num($('lAdv').value)); if (!(w > 0)) { $('lWork').focus(); return say('Type the total work amount.'); }
+    addRec('open', w, {note: $('lNote').value.trim()}); if (adv > 0) addRec('pay', adv, {mode: $('lMode').value, note: 'Advance', at: Date.now() + 1});
+    done(`Saved for ${c.name}: work ${money(w)}${adv > 0 ? ', advance ' + money(adv) : ''}.`); };
+  else $('lMore').onclick = () => { kind = kind === 'pay' ? 'open' : 'pay'; const pay = kind === 'pay';
+    $('lHd').textContent = pay ? 'Add payment received' : 'Add more work amount'; $('lSave').textContent = pay ? 'Save payment' : 'Save work amount';
+    $('lSave').style.background = $('lSave').style.borderColor = pay ? '#1f8a3b' : ''; $('lMore').textContent = pay ? '+ Add more work amount' : '← Back to payment';
+    for (const l of $('ledOne').querySelectorAll('.lpay')) l.hidden = !pay; $('lNote').placeholder = pay ? 'e.g. cheque no. 123456' : 'e.g. Extra cabling'; $('lAmt').focus(); };
   $('lBack').onclick = () => { LCUR = ''; LNEW = ''; $('ledOne').hidden = true; $('ledMain').hidden = false; ledger(); window.scrollTo({top: 0}); };
-  $('lSave').onclick = () => {
+  if (!fresh) $('lSave').onclick = () => {
     const amt = r2(num($('lAmt').value)); if (!(amt > 0)) { $('lAmt').focus(); return say('Type the amount.'); }
-    const rec = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), k: kind, to: c.name, date: $('lDate').value || today(), amt,
-      mode: kind === 'pay' ? $('lMode').value : '', inv: kind === 'pay' ? $('lInv').value : '', note: $('lNote').value.trim(), at: Date.now(), by: USER?.email || ''};
-    PAY.push(rec); storePay(); if (SB) { PEND.p[rec.id] = {rec}; storePend(); flush(); }
-    ledgerOne(); say(kind === 'pay' ? `Saved ${money(amt)} received from ${c.name}.` : `Saved amount due ${money(amt)} for ${c.name}.`);
+    addRec(kind, amt, {mode: kind === 'pay' ? $('lMode').value : '', note: $('lNote').value.trim()});
+    done(kind === 'pay' ? `Saved ${money(amt)} received from ${c.name}.` : `Added work amount ${money(amt)} for ${c.name}.`);
   };
-  $('ledOne').querySelector('tbody').onclick = e => { const d = e.target.closest('[data-ldel]'); if (!d) return;
+  if (!fresh) $('ledOne').querySelector('tbody').onclick = e => { const d = e.target.closest('[data-ldel]'); if (!d) return;
     const i = PAY.findIndex(p => p.id === d.dataset.ldel); if (i < 0 || !confirm(`Delete this ${money(num(PAY[i].amt))} entry?`)) return;
     const [g] = PAY.splice(i, 1); storePay(); if (SB) { PEND.p[g.id] = {del: true}; storePend(); flush(); } ledgerOne(); };
   const name = () => `Statement_${c.name.replace(/[^\w]+/g, '_').slice(0, 30)}_${today()}.pdf`;
   const mk = () => { if (!window.jspdf || !MD) { say('Still loading. Try again in a moment.'); return null; } try { return ledgerPdf(c, rowsOf(c)).output('blob'); } catch (e) { say('Could not make the PDF: ' + e.message); return null; } };
-  $('lPdf').onclick = async () => { const b = mk(); if (!b) return; if (NATIVE) return nativeSend(b, true, name()); await savePdf(b, name()); };
-  $('lWa').onclick = async () => { const b = mk(); if (!b) return; if (NATIVE) return nativeSend(b, false, name());
+  if (!fresh) $('lPdf').onclick = async () => { const b = mk(); if (!b) return; if (NATIVE) return nativeSend(b, true, name()); await savePdf(b, name()); };
+  if (!fresh) $('lWa').onclick = async () => { const b = mk(); if (!b) return; if (NATIVE) return nativeSend(b, false, name());
     const file = new File([b], name(), {type: 'application/pdf'});
     try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file]}); return say('Pick WhatsApp, then the chat.'); } } catch (e) { if (e?.name === 'AbortError') return say('Sharing cancelled.'); }
     if (await savePdf(b, name())) say('PDF saved. Attach it in WhatsApp with 📎 → Document.'); };
@@ -697,12 +708,12 @@ function ledgerPdf(c, rows) {
   T(14, y + 6, c.name, 'b', 12, NAVY); let ay = y + 11;
   for (const l of String(c.addr || '').split('\n').filter(Boolean).slice(0, 3)) { T(14, ay, l, 'r', 9, '#1b2433'); ay += 4.5; }
   y = Math.max(ay, y + 12) + 2;
-  const box = [['TOTAL BILLED', c.billed, NAVY], ['TOTAL RECEIVED', c.got, GRN], c.bal < 0 ? ['ADVANCE', -c.bal, ADV] : ['BALANCE DUE', c.bal, RED]];
+  const box = [['TOTAL WORK AMOUNT', c.billed, NAVY], ['RECEIVED', c.got, GRN], c.bal < 0 ? ['EXTRA PAID', -c.bal, ADV] : ['BALANCE', c.bal, RED]];
   box.forEach(([l, v, col], i) => { const x = 14 + i * 61.3; doc.setFillColor(col); doc.roundedRect(x, y, 59, 17, 2, 2, 'F'); T(x + 4, y + 6, l, 's', 7.5, '#ffffff'); T(x + 4, y + 13, money(v), 'b', 12.5, '#ffffff'); });
   y += 25;
   const X = [14, 36, 120, 146, 172, 196];   // date | particulars | billed | received | balance
   const th = () => { doc.setFillColor(NAVY); doc.rect(14, y, 182, 8, 'F'); T(16, y + 5.4, 'DATE', 's', 8, '#fff'); T(38, y + 5.4, 'PARTICULARS', 's', 8, '#fff');
-    T(144, y + 5.4, 'BILLED', 's', 8, '#fff', 'right'); T(170, y + 5.4, 'RECEIVED', 's', 8, '#fff', 'right'); T(194, y + 5.4, 'BALANCE', 's', 8, '#fff', 'right'); y += 8; };
+    T(144, y + 5.4, 'WORK AMOUNT', 's', 8, '#fff', 'right'); T(170, y + 5.4, 'RECEIVED', 's', 8, '#fff', 'right'); T(194, y + 5.4, 'BALANCE', 's', 8, '#fff', 'right'); y += 8; };
   th();
   rows.forEach(x => {
     doc.setFont(FK.r, 'normal'); doc.setFontSize(8.5); const lines = doc.splitTextToSize(x.p, 80), h = Math.max(7, lines.length * 4 + 3);
@@ -711,12 +722,12 @@ function ledgerPdf(c, rows) {
     doc.setFillColor(x.t === 'pay' ? GRN : x.t === 'op' ? YEL : RED); doc.rect(14, y, 1.2, h, 'F');
     T(16.5, y + 4.8, dmy(x.d), 'r', 8.5, '#1b2433'); doc.setTextColor('#1b2433'); doc.text(lines, 38, y + 4.8);
     if (x.dr) T(144, y + 4.8, money(x.dr), 's', 8.5, RED, 'right'); if (x.cr) T(170, y + 4.8, money(x.cr), 's', 8.5, GRN, 'right');
-    T(194, y + 4.8, money(Math.abs(x.bal)) + (x.bal < 0 ? ' Adv' : ''), 'b', 8.5, bc(x.bal), 'right');
+    T(194, y + 4.8, money(Math.abs(x.bal)) + (x.bal < 0 ? ' Extra' : ''), 'b', 8.5, bc(x.bal), 'right');
     doc.setDrawColor('#d6dce5'); doc.setLineWidth(.2); doc.line(14, y + h, 196, y + h); y += h;
   });
   if (y + 14 > 285) { doc.addPage(); head(); y = 38; }
   y += 4; doc.setFillColor(bc(c.bal)); doc.roundedRect(110, y, 86, 10, 2, 2, 'F');
-  T(114, y + 6.6, c.bal < 0 ? 'ADVANCE WITH US' : c.bal > 0 ? 'BALANCE TO PAY' : 'FULLY SETTLED', 's', 8.5, '#fff'); T(192, y + 6.8, money(Math.abs(c.bal)), 'b', 11, '#fff', 'right');
+  T(114, y + 6.6, c.bal < 0 ? 'EXTRA PAID' : c.bal > 0 ? 'BALANCE TO PAY' : 'FULLY SETTLED', 's', 8.5, '#fff'); T(192, y + 6.8, money(Math.abs(c.bal)), 'b', 11, '#fff', 'right');
   const n = doc.getNumberOfPages(); for (let i = 1; i <= n; i++) { doc.setPage(i); T(105, 290, `${co.short || co.addr || ''}${n > 1 ? `   ·   Page ${i} of ${n}` : ''}`, 'r', 7, '#6b7280', 'center'); }
   doc.setProperties({title: `Statement ${c.name}`, author: [co.name1, co.name2].join(' ')});
   return doc;
