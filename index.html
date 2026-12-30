@@ -86,10 +86,20 @@ details.card[open] summary{margin-bottom:12px}
 #pick h2{margin:0 0 4px;font:800 20px/1.2 MS,sans-serif;color:var(--navy)}#pick p{margin:0 0 16px;color:var(--mute);font-size:15px}
 #pick button{display:block;width:100%;min-height:58px;margin-top:10px;font-size:17px;text-align:left;padding:0 18px}#pick button small{display:block;font:500 13px UI;color:var(--mute)}
 #gate label{margin-bottom:12px}#gate button{width:100%;margin-top:6px}#gate p{font-size:15px}
-.locked .wrap,.locked .bar,.locked header{display:none!important}
+.locked .wrap,.locked .bar,.locked header,.locked .tabs{display:none!important}
 .ty-i .qonly,.ty-m .qonly,.ty-q .ionly,.ty-m .ionly,.ty-q .monly,.ty-i .monly,.nogst .gonly,.ty-m .gonly,.ty-m .nom{display:none!important}
 .bd.m{background:#b45309}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}.pv{max-height:none}}
+.tabs{position:sticky;top:0;z-index:6;background:#fff;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 12.5px UI;color:var(--mute);border-bottom:3px solid transparent}
+.tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-current=page]{color:var(--navy);border-bottom-color:var(--red);background:#f3f6fa}
+.vw{display:none!important}
+body[data-v=make] .v-make,body[data-v=hist] .v-hist,body[data-v=led] .v-led,body[data-v=set] .v-set{display:revert!important}
+body:not([data-v=make]) .bar{display:none!important}
+body:not([data-v=make]) .wrap{grid-template-columns:minmax(0,1fr);max-width:820px}
+.pvbtn{display:none;width:100%;margin-bottom:14px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}.pv{max-height:none}.pvbtn{display:block}body:not(.pvon) .side{display:none!important}}
+@media(min-width:901px){body .pvbtn.vw.v-make{display:none!important}}
 @media(max-width:480px){.item .row{grid-template-columns:1fr 1fr}.lt{grid-column:1/-1;padding:0}.bar{gap:8px}.bar .sum{width:100%}.bar button{flex:1;white-space:nowrap;padding:0 6px}button.wa{gap:6px}.lg{display:none}}
 </style>
 </head>
@@ -101,10 +111,11 @@ details.card[open] summary{margin-bottom:12px}
 <svg viewBox="0 0 180 180" aria-hidden="true" id="hlogo"></svg>
 <div><h1>Quotation &amp; Invoice</h1><small>UNITED ELECTRO MECH</small></div>
 </header>
+<nav class="tabs" id="tabs" aria-label="Sections"><button type="button" data-v="make"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create</button><button type="button" data-v="hist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>History</button><button type="button" data-v="led"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Ledger</button><button type="button" data-v="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Company</button></nav>
 <div class="wrap">
 <main>
   <section class="card" id="acct" hidden></section>
-  <section class="card">
+  <section class="card vw v-make">
     <div class="seg" id="tySeg" role="group" aria-label="Document type"><button type="button" data-ty="q">Quotation</button><button type="button" data-ty="i">Invoice</button><button type="button" data-ty="m">Materials</button></div>
     <div class="g">
       <label><span id="noL">Quotation No.</span><input id="no"></label>
@@ -114,7 +125,7 @@ details.card[open] summary{margin-bottom:12px}
       <label class="monly">Required by (optional)<input id="need" type="date"></label>
     </div>
   </section>
-  <section class="card"><h2>To</h2>
+  <section class="card vw v-make"><h2>To</h2>
     <div class="g" style="grid-template-columns:minmax(0,1fr)">
       <label id="custL" hidden><span id="custLT">Existing customer</span><select id="cust"></select></label>
       <label><span id="toL">Client name</span><input id="to" list="custNames" autocomplete="off" placeholder="e.g. Mattoor Madam"></label><datalist id="custNames"></datalist><datalist id="units"><option value="Nos"><option value="Mtr"><option value="Set"><option value="Kg"><option value="Roll"><option value="Pkt"><option value="Box"><option value="Ltr"><option value="Pair"></datalist>
@@ -123,7 +134,7 @@ details.card[open] summary{margin-bottom:12px}
       <label>WhatsApp number (optional)<input id="wa" type="tel" inputmode="tel" placeholder="e.g. 98470 12345"></label>
     </div>
   </section>
-  <section class="card"><h2 id="itH">Items</h2>
+  <section class="card vw v-make"><h2 id="itH">Items</h2>
     <div id="items"></div>
     <button id="add" type="button">+ Add item</button>
     <div class="seg nom" id="gstSeg" role="group" aria-label="GST" style="margin-top:14px"><button type="button" data-g="1">With GST</button><button type="button" data-g="0">Without GST</button></div>
@@ -134,11 +145,12 @@ details.card[open] summary{margin-bottom:12px}
     <div class="tot nom" id="tot"></div>
     <p class="note warn" id="gwarn" hidden>For a tax invoice, add your GSTIN under Company details.</p>
   </section>
-  <details class="card"><summary>Terms &amp; conditions</summary>
+  <details class="card vw v-make"><summary>Terms &amp; conditions</summary>
     <label>One term per line<textarea id="terms" rows="9"></textarea></label>
     <p style="margin:8px 0 0"><button id="termsReset" type="button" class="x">Reset to default terms</button></p>
   </details>
-  <details class="card"><summary>Company details</summary>
+  <button type="button" class="pvbtn vw v-make" id="pvBtn">Show preview</button>
+  <section class="card vw v-set"><h2>Company details</h2>
     <div class="g">
       <label>Name (big line)<input id="c_name1"></label>
       <label>Second line<input id="c_name2"></label>
@@ -162,11 +174,11 @@ details.card[open] summary{margin-bottom:12px}
       <label>Bank details (printed on invoices)<textarea id="c_bank" rows="4" placeholder="Bank: …&#10;A/c name: …&#10;A/c No: …&#10;IFSC: …"></textarea></label>
     </div>
     <div id="acct2" hidden style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"></div>
-  </details>
-  <details class="card" id="ledCard"><summary>Ledger · Payments &amp; balance</summary><div id="ledMain"><div class="lsum" id="ledSum"></div><label style="margin-bottom:10px">Find or add customer<input id="ledQ" type="search" placeholder="Type a name" autocomplete="off" list="custNames"></label><button type="button" class="pri" id="ledNew" hidden style="width:100%;margin-bottom:10px;background:#1f8a3b;border-color:#1f8a3b"></button><div class="saved" id="ledList"></div><p class="note" style="color:var(--mute)"><span class="cr">Red</span> = to collect · <span class="cg">Green</span> = settled · <span class="cb">Blue</span> = advance. Invoices add to a customer's balance when their PDF is saved. Tap a customer to add a payment.</p></div><div id="ledOne" hidden></div></details>
-  <details class="card" id="savedCard"><summary>Saved documents</summary><div class="seg sm" id="sfSeg" role="group" aria-label="Show"><button type="button" data-sf="a">All</button><button type="button" data-sf="q">Quotations</button><button type="button" data-sf="i">Invoices</button><button type="button" data-sf="m">Materials</button></div><div class="saved" id="saved"></div></details>
+  </section>
+  <section class="card vw v-led" id="ledCard"><h2>Ledger · Payments &amp; balance</h2><div id="ledMain"><div class="lsum" id="ledSum"></div><label style="margin-bottom:10px">Find or add customer<input id="ledQ" type="search" placeholder="Type a name" autocomplete="off" list="custNames"></label><button type="button" class="pri" id="ledNew" hidden style="width:100%;margin-bottom:10px;background:#1f8a3b;border-color:#1f8a3b"></button><div class="saved" id="ledList"></div><p class="note" style="color:var(--mute)"><span class="cr">Red</span> = to collect · <span class="cg">Green</span> = settled · <span class="cb">Blue</span> = advance. Invoices add to a customer's balance when their PDF is saved. Tap a customer to add a payment.</p></div><div id="ledOne" hidden></div></section>
+  <section class="card vw v-hist" id="savedCard"><h2>History</h2><div class="seg sm" id="sfSeg" role="group" aria-label="Show"><button type="button" data-sf="a">All</button><button type="button" data-sf="q">Quotes</button><button type="button" data-sf="i">Invoices</button><button type="button" data-sf="m">Materials</button></div><div class="saved" id="saved"></div></section>
 </main>
-<aside class="side"><div class="pv" id="pv" aria-label="Quotation preview"></div></aside>
+<aside class="side vw v-make"><div class="pv" id="pv" aria-label="Quotation preview"></div></aside>
 </div>
 <div class="bar">
   <span class="sum" id="sum"></span>
@@ -521,16 +533,21 @@ function savedList() {
 $('sfSeg').onclick = e => { const b = e.target.closest('[data-sf]'); if (b) { SF = b.dataset.sf; savedList(); } };
 $('saved').addEventListener('click', e => {
   const o = e.target.closest('[data-open]'), r = e.target.closest('[data-rm]'), v = e.target.closest('[data-inv]');
-  if (o) { Q = norm(JSON.parse(JSON.stringify(SAVED[+o.dataset.open].q))); fill(); window.scrollTo({top: 0, behavior: 'smooth'}); say(`Opened ${Q.no}.`); }
-  if (v) convert('i', SAVED[+v.dataset.inv].q);
+  if (o) { go('make'); Q = norm(JSON.parse(JSON.stringify(SAVED[+o.dataset.open].q))); fill(); window.scrollTo({top: 0, behavior: 'smooth'}); say(`Opened ${Q.no}.`); }
+  if (v) { go('make'); convert('i', SAVED[+v.dataset.inv].q); }
   if (r && confirm(`Delete ${SAVED[+r.dataset.rm].q.no}?`)) { const [gone] = SAVED.splice(+r.dataset.rm, 1); store(); savedList(); cloud.remove(gone.q); }
 });
+/* one screen at a time: Create, History, Ledger, Company */
+function go(v) { document.body.dataset.v = v; for (const b of $('tabs').children) { if (b.dataset.v === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (v === 'led') ledger(); if (v === 'hist') savedList(); window.scrollTo({top: 0}); }
+$('tabs').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { if (b.dataset.v === 'led' && LCUR) { LCUR = ''; LNEW = ''; $('ledOne').hidden = true; $('ledMain').hidden = false; } go(b.dataset.v); } };
+$('pvBtn').onclick = () => { const on = document.body.classList.toggle('pvon'); $('pvBtn').textContent = on ? 'Hide preview' : 'Show preview'; if (on) setTimeout(() => $('pv').scrollIntoView({behavior: 'smooth'}), 50); };
 /* ask what is being made, so a quotation is never typed into an invoice or material list by mistake */
 function pick() { document.activeElement?.blur?.(); $('pick').hidden = false; }
 $('pick').onclick = e => { const b = e.target.closest('[data-pk]'); if (!b) return; $('pick').hidden = true;
   const t = b.dataset.pk;
   if (t === 'l') return openLedger();
-  if (t !== Q.type || hasContent()) convert(t, null);
+  go('make'); if (t !== Q.type || hasContent()) convert(t, null);
   window.scrollTo({top: 0}); };
 $('newQ').onclick = () => { const w = {q: 'quotation', i: 'invoice', m: 'material list'}[Q.type];
   if (hasContent() && !confirm(`Start a new document? This ${w} stays in Saved.`)) return; if (hasContent()) saveCurrent(); pick(); };
@@ -637,7 +654,7 @@ function ledgerOne() {
   const setKind = k => { kind = k; for (const b of $('lKind').children) b.setAttribute('aria-pressed', String(b.dataset.lk === k));
     for (const l of $('ledOne').querySelectorAll('.lpay')) l.hidden = k !== 'pay'; $('lSave').textContent = k === 'pay' ? 'Save payment' : 'Save amount due'; };
   $('lKind').onclick = e => { const b = e.target.closest('[data-lk]'); if (b) setKind(b.dataset.lk); };
-  $('lBack').onclick = () => { LCUR = ''; LNEW = ''; $('ledOne').hidden = true; $('ledMain').hidden = false; ledger(); $('ledCard').scrollIntoView({block: 'start'}); };
+  $('lBack').onclick = () => { LCUR = ''; LNEW = ''; $('ledOne').hidden = true; $('ledMain').hidden = false; ledger(); window.scrollTo({top: 0}); };
   $('lSave').onclick = () => {
     const amt = r2(num($('lAmt').value)); if (!(amt > 0)) { $('lAmt').focus(); return say('Type the amount.'); }
     const rec = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), k: kind, to: c.name, date: $('lDate').value || today(), amt,
@@ -657,8 +674,8 @@ function ledgerOne() {
     if (await savePdf(b, name())) say('PDF saved. Attach it in WhatsApp with 📎 → Document.'); };
 }
 function openLedger(k) {
-  $('ledCard').open = true; LCUR = k || ''; if (!k) { $('ledOne').hidden = true; $('ledMain').hidden = false; }
-  ledger(); setTimeout(() => $('ledCard').scrollIntoView({behavior: 'smooth', block: 'start'}), 50);
+  go('led'); LCUR = k || ''; if (!k) { $('ledOne').hidden = true; $('ledMain').hidden = false; }
+  ledger(); window.scrollTo({top: 0});
 }
 $('ledQ').addEventListener('input', ledger);
 $('ledNew').onclick = () => { const n = $('ledQ').value.trim().replace(/\s+/g, ' '); if (!n) return; LNEW = n; $('ledQ').value = ''; openLedger(ckey(n)); say(`Ledger for ${n}. Add the amount due, then payments.`); };
@@ -829,7 +846,7 @@ async function cloudStart() {
   if (hasContent()) { const was = Q; convert(was.type, null);
     say(`New ${{q: 'quotation', i: 'invoice', m: 'material list'}[Q.type] || 'quotation'} ${Q.no}. Your last one, ${was.no}${String(was.to || '').trim() ? ' for ' + was.to : ''}, is in Saved.`); }
   else fill();
-  ledger(); pick();
+  go('make'); ledger(); pick();
   cloudStart();
   await wait();
   MD = new window.jspdf.jsPDF({unit: 'mm', format: 'a4'}); addFonts(MD);
