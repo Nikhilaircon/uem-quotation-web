@@ -175,6 +175,49 @@ body[data-v=scr] #scr .stp{list-style:none;display:grid;grid-template-columns:re
 #scr .card{box-shadow:none;padding:0;margin:0}
 #toast{bottom:auto;top:74px}
 .p3{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}.hl{margin:14px 0 8px;font-weight:600}.hows{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hows button{min-height:50px;padding:0 6px;font-size:14.5px}.hows button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* entry page */
+body[data-v=make]{background:#fff}body[data-v=make] .wrap{padding:16px 14px 120px}
+.v-make.card{border:1px solid var(--line);box-shadow:none;padding:16px 14px;margin-bottom:18px;border-radius:10px}main>.v-make.card:nth-child(2){border:0;padding:0 2px}
+.v-make.card h2{font-size:18px!important}#mkH{font-size:21px!important}
+.chks{display:grid;gap:2px;margin-bottom:12px}.chk{min-height:40px;font-weight:500}.chk input{width:20px;height:20px;flex:none}
+.ich{display:flex;align-items:center;gap:9px}.ich svg{width:22px;height:22px;fill:none;stroke:#2563eb;stroke-width:2;stroke-linecap:round}
+button.grn{width:100%;background:#15803d;border-color:#15803d;color:#fff;margin-bottom:14px;font-size:16px;min-height:48px}button.grn:hover{background:#126b33}
+.item{padding:16px 14px;margin-bottom:12px;gap:14px}.item .top{font-size:16.5px}
+.hq{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}.qu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px;align-items:end}.qu select{background:#eef0f3;padding-left:8px;padding-right:2px}
+.item details.spec{margin:0}.item details.spec summary{padding:4px 0}.spec textarea{min-height:60px}
+.ltt{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding-top:12px;font-size:13.5px;color:var(--mute)}.ltt b{display:block;color:var(--ink);font-size:16px;font-weight:600;margin-top:2px}
+.v-make.tbox{background:#f8f9fb;border:0}.tbox .tot{gap:12px;border:0;padding-top:6px;font-size:16px}.tbox .gt{border-top:1px solid var(--line);padding-top:12px;font-size:19px;color:var(--ink)}.aw{margin:2px 0 0;font-size:14.5px}
+/* compact sizes */
+body{font-size:14px}label{font-size:12px;gap:3px}input,select,textarea{font-size:14px;min-height:38px;padding:7px 10px}textarea{min-height:54px}
+@supports(-webkit-touch-callout:none){input,select,textarea{font-size:16px}}
+button{font-size:14px;min-height:40px;padding:0 13px}button.x{font-size:13px;min-height:34px}button.grn{font-size:15px;min-height:40px;margin-bottom:12px}
+header{min-height:56px;padding:7px 14px}header svg#hlogo{width:34px;height:34px}header h1{font-size:16.5px!important}header small{font-size:9.5px}#menuB{min-height:42px}#menuB svg{width:25px;height:25px}
+.tabs{top:56px;padding:6px 12px 10px;max-height:calc(100vh - 56px)}.tabs button{min-height:44px;font-size:14.5px!important}.tabs button svg{width:19px;height:19px}
+#toast{top:64px;font-size:14px;padding:10px 14px}
+.wrap,body[data-v=make] .wrap{padding:12px 10px 104px}.card,body[data-v=scr] #scr{padding:14px 12px;margin-bottom:10px}
+.v-make.card{padding:12px;margin-bottom:12px}main>.v-make.card:nth-child(2){padding:0 2px}
+.card h2,.hd h2{font-size:18px!important}.v-make.card h2{font-size:15.5px!important;margin-bottom:10px}#mkH{font-size:18px!important}details.card summary{font-size:15px!important}
+.hd{margin-bottom:10px}.g{gap:10px}.chks{gap:0;margin-bottom:8px}.chk{font-size:13.5px;min-height:32px}.chk input{width:17px;height:17px;min-height:0}.ich svg{width:18px;height:18px}
+.item{padding:12px;gap:10px;margin-bottom:10px}.item .top{font-size:14.5px}.item details summary{font-size:12.5px}.ltt{font-size:12px;padding-top:9px}.ltt b{font-size:14px}
+.tbox .tot{font-size:14.5px;gap:8px}.tbox .gt{font-size:17px;padding-top:9px}.aw{font-size:13px}
+.seg{margin-bottom:10px;padding:3px}.seg button{min-height:35px;font-size:13.5px}.sbtn{margin-bottom:10px}
+.dcs{gap:8px;margin-bottom:16px}.dc{min-height:62px;padding:9px 14px;font-size:12.5px}.dc b{font-size:19px}.dc svg{width:23px;height:23px}.dc.one{margin-bottom:10px}
+.mh{font-size:15px}.mr{padding:9px 0}.mr span{font-size:13px}.wol{min-height:44px;margin-bottom:16px}
+.saved{gap:8px}.svo{padding:10px 12px 5px;font-size:13.5px}.svo b{font-size:14.5px}.svo small{font-size:13.5px;margin-top:1px}.svo .dt{font-size:12.5px}.svo strong{font-size:15px}.sva,.svm{padding:3px 8px 8px}.sva .x{min-height:34px}
+.lc{min-height:50px;padding:8px 12px}.lc b{font-size:14.5px}.lc strong{font-size:14.5px}.lc small{font-size:12px}
+.kl{font-size:14px;min-height:42px;padding:5px 12px}.kl small{font-size:12px}.lt2{font-size:12.5px}.lt2 td{padding:7px 4px}
+.lsum div{padding:7px 9px;font-size:11px}.lsum b{font-size:14.5px}.find{margin-bottom:10px}
+.sbox{padding:14px 14px}.sbox h2{font-size:17px;margin-bottom:10px}.hows button{min-height:42px;font-size:13.5px}
+/* same sizes as the Aircon entry page */
+header{min-height:60px}header h1{font-size:18px!important}
+.v-make.card h2{font-size:18px!important}#mkH{font-size:20px!important}
+.v-make label{font-size:14px;gap:4px}.v-make input,.v-make select,.v-make textarea{font-size:16px;min-height:42px}.v-make .chk input{min-height:0;width:17px;height:17px}.v-make .chk{font-size:14px}
+.v-make .item label{font-size:12px}.v-make .item input,.v-make .item select,.v-make .item textarea{font-size:14px;min-height:38px}
+.item{padding:16px;gap:12px}.item .top{font-size:16px}button.grn{font-size:16px}.ltt{font-size:12px}.ltt b{font-size:14px}
+.tbox .tot{font-size:16px;gap:12px}.tbox .gt{font-size:18px}.aw{font-size:14px}
+body[data-v=make].ty-m .v-make.nom{display:none!important}
+@supports(-webkit-touch-callout:none){.v-make .item input,.v-make .item select,.v-make .item textarea{font-size:16px}}
+.bar{padding:8px 12px;gap:8px}.bar .sum{font-size:14px}.bar button{min-height:42px}
 </style>
 </head>
 <body>
@@ -195,7 +238,8 @@ body[data-v=scr] #scr .stp{list-style:none;display:grid;grid-template-columns:re
   <section class="card" id="acct" hidden></section>
   <section class="card vw v-make"><h2 id="mkH">Quotation</h2>
     <div class="seg" id="tySeg" role="group" aria-label="Document type"><button type="button" data-ty="q">Quotation</button><button type="button" data-ty="i">Invoice</button><button type="button" data-ty="m">Materials</button></div>
-    <div class="seg nom" id="gstSeg" role="group" aria-label="GST"><button type="button" data-g="1">With GST</button><button type="button" data-g="0">Without GST</button></div>
+    <div class="seg" id="gstSeg" hidden><button type="button" data-g="1">With GST</button><button type="button" data-g="0">Without GST</button></div>
+    <div class="nom chks"><label class="chk"><input id="nogst" type="checkbox"> Without GST</label><label class="chk gonly"><input id="igst" type="checkbox"> <span id="igL">IGST (18%)</span></label></div>
     <div class="g">
       <label><span id="noL">Quotation No.</span><input id="no"></label>
       <label>Date<input id="date" type="date"></label>
@@ -203,7 +247,7 @@ body[data-v=scr] #scr .stp{list-style:none;display:grid;grid-template-columns:re
       <label class="monly">Required by (optional)<input id="need" type="date"></label>
     </div>
   </section>
-  <section class="card vw v-make"><h2 id="toH">Customer</h2>
+  <section class="card vw v-make"><h2 class="ich"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg><span id="toH">Customer Information</span></h2>
     <div class="g one">
       <label id="custL" hidden><span id="custLT">Existing customer</span><select id="cust"></select></label>
       <label><span id="toL">Customer name</span><input id="to" list="custNames" autocomplete="off" placeholder="e.g. Mattoor Madam"></label><datalist id="custNames"></datalist><datalist id="units"><option value="Nos"><option value="Mtr"><option value="Set"><option value="Kg"><option value="Roll"><option value="Pkt"><option value="Box"><option value="Ltr"><option value="Pair"></datalist>
@@ -213,12 +257,14 @@ body[data-v=scr] #scr .stp{list-style:none;display:grid;grid-template-columns:re
       
     </div>
   </section>
-  <section class="card vw v-make"><h2 id="itH">Items</h2>
+  <section class="card vw v-make"><h2 id="itH">Items/Services</h2>
+    <button id="add" type="button" class="grn">+&nbsp; Add Item</button>
     <div id="items"></div>
-    <button id="add" type="button">+ Add item</button>
-    <label class="nom" style="margin-top:12px">Discount (₹)<input id="disc" inputmode="decimal" placeholder="0"></label>
-    <div class="g ionly" style="margin-top:12px"><label>Amount received now (₹, optional)<input id="rcv" inputmode="decimal" placeholder="0"></label><label>Received by<select id="rcvm"></select></label></div>
-    <div class="tot nom" id="tot"></div>
+  </section>
+  <section class="card vw v-make nom tbox">
+    <div class="g"><label>Discount (₹)<input id="disc" inputmode="decimal" placeholder="0"></label></div>
+    <div class="g ionly" style="margin-top:12px"><label>Amount received now (₹)<input id="rcv" inputmode="decimal" placeholder="0"></label><label>Received by<select id="rcvm"></select></label></div>
+    <div class="tot" id="tot"></div>
     <p class="note warn" id="gwarn" hidden>For a tax invoice, add your GSTIN in Settings.</p>
   </section>
   <details class="card vw v-make"><summary>More options</summary>
@@ -229,7 +275,6 @@ body[data-v=scr] #scr .stp{list-style:none;display:grid;grid-template-columns:re
     <div class="g gonly">
       <label>GST rate<select id="gst"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option><option value="c">Other rate</option></select></label>
       <label id="gstcL" hidden>Rate %<input id="gstc" inputmode="decimal"></label>
-      <label class="chk" style="align-self:end;min-height:46px"><input id="igst" type="checkbox"> IGST (client in another state)</label>
     </div>
     <label style="margin-bottom:10px">Notes (optional, printed)<textarea id="notes" rows="2"></textarea></label>
     <label>One term per line<textarea id="terms" rows="9"></textarea></label>
@@ -535,14 +580,20 @@ function pdf() {
 const CF = ['name1', 'name2', 'person', 'phone', 'email', 'gstin', 'addr', 'short', 'band', 'qpre', 'ipre', 'nipre', 'mpre', 'bank', 'gstDef', 'gstRate', 'itc', 'tq', 'ti'];
 const QF = ['no', 'date', 'valid', 'ref', 'need', 'to', 'addr', 'cgstin', 'wa', 'notes', 'disc', 'rcv', 'rcvm', 'terms'];
 const lineT = it => { const g = r2(num(it.q) * num(it.p)); return r2(g - r2(g * Math.min(100, Math.max(0, num(it.ds))) / 100)); };
+const UNITS = ['Nos', 'Set', 'Mtr', 'Kg', 'Roll', 'Pkt', 'Box', 'Ltr', 'Pair'];
+const itemGst = it => r2(lineT(it) * num(Q.gst) / 100);
 function itemsForm() {
-  $('items').innerHTML = Q.items.map((it, i) => { const unit = `<label>Unit<input data-k="u" value="${esc(it.u ?? 'Nos')}" list="units" placeholder="Nos"></label>`; return `<div class="item" data-i="${i}">
-    <div class="top"><span>Item ${i + 1}</span>${Q.items.length > 1 ? `<button type="button" class="x" data-del="${i}" aria-label="Remove item ${i + 1}">Remove</button>` : ''}</div>
-    <label>Item name<input data-k="n" value="${esc(it.n)}" placeholder="e.g. CT Meter Panel"></label>
-    <label>Description (optional)<textarea data-k="d" rows="2" style="min-height:46px">${esc(it.d ?? '')}</textarea></label>
+  const mat = Q.type === 'm';
+  $('items').innerHTML = Q.items.map((it, i) => { const u = String(it.u ?? '').trim() || 'Nos', U = UNITS.includes(u) ? UNITS : [u, ...UNITS]; return `<div class="item" data-i="${i}">
+    <div class="top"><span>Item #${i + 1}</span>${Q.items.length > 1 ? `<button type="button" class="x" data-del="${i}" aria-label="Remove item ${i + 1}">Remove</button>` : ''}</div>
+    <label>Description *<input data-k="n" value="${esc(it.n)}" placeholder="Item description"></label>
     <label class="monly">Make / brand (optional)<input data-k="mk" value="${esc(it.mk ?? '')}" placeholder="e.g. Schneider, L&amp;T"></label>
-    <div class="row"><label>Qty<input data-k="q" value="${esc(it.q)}" inputmode="decimal"></label>${Q.type === 'm' ? unit : ''}<label class="nom">Price (₹)<input data-k="p" value="${esc(it.p)}" inputmode="decimal" placeholder="0"></label>${num(it.ds) ? `<label class="nom">Discount %<input data-k="ds" value="${esc(it.ds)}" inputmode="decimal"></label>` : ''}<div class="lt nom" data-lt>${money(lineT(it))}</div></div>${Q.type === 'm' ? '' : `<details${it.h || (it.u && it.u !== 'Nos') ? ' open' : ''}><summary>Unit / HSN</summary><div class="g">${unit}<label>HSN/SAC code<input data-k="h" value="${esc(it.h ?? '')}" inputmode="numeric" placeholder="e.g. 8537"></label></div></details>`}</div>`; }).join('');
+    <div class="hq"><label class="nom gonly">HSN Code<input data-k="h" value="${esc(it.h ?? '')}" inputmode="numeric" placeholder="8537"></label><div class="qu"><label>Quantity<input data-k="q" value="${esc(it.q)}" inputmode="decimal"></label><select data-k="u" aria-label="Unit">${U.map(x => `<option${x === u ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div></div>
+    <label class="nom">Rate (₹)<input data-k="p" value="${esc(it.p)}" inputmode="decimal" placeholder="Enter rate"></label>${num(it.ds) ? `<label class="nom">Discount %<input data-k="ds" value="${esc(it.ds)}" inputmode="decimal"></label>` : ''}
+    <details class="spec"${String(it.d ?? '').trim() ? ' open' : ''}><summary>Specifications (optional)</summary><textarea data-k="d" rows="2" aria-label="Specifications" placeholder="e.g. 400A, IP42, powder coated">${esc(it.d ?? '')}</textarea></details>
+    <div class="ltt nom"><span>Total:<b data-lt>${money(lineT(it))}</b></span><span class="gonly">GST (${num(Q.gst)}%):<b data-gt>${money(itemGst(it))}</b></span></div></div>`; }).join('');
 }
+function itemTotals() { for (const e of $('items').querySelectorAll('.item')) { const it = Q.items[+e.dataset.i]; if (!it) continue; e.querySelector('[data-lt]').textContent = money(lineT(it)); const g = e.querySelector('[data-gt]'); g.textContent = money(itemGst(it)); g.previousSibling.textContent = `GST (${num(Q.gst)}%):`; } $('igL').textContent = `IGST (${num(Q.gst)}%)`; }
 function modeUI() {
   const inv = Q.type === 'i', mat = Q.type === 'm', b = document.body.classList;
   b.toggle('ty-i', inv); b.toggle('ty-m', mat); b.toggle('ty-q', !inv && !mat); b.toggle('nogst', !Q.gstOn);
@@ -550,7 +601,7 @@ function modeUI() {
   $('to').placeholder = mat ? 'e.g. Malabar Electricals' : 'e.g. Mattoor Madam';
   for (const x of $('tySeg').children) x.setAttribute('aria-pressed', String(x.dataset.ty === Q.type));
   for (const x of $('gstSeg').children) x.setAttribute('aria-pressed', String(x.dataset.g === (Q.gstOn ? '1' : '0')));
-  $('mkH').textContent = DT[Q.type]; $('toH').textContent = mat ? 'Supplier' : 'Customer'; $('noL').textContent = mat ? 'List No.' : inv ? 'Invoice No.' : 'Quotation No.';
+  $('mkH').textContent = (savedOf(Q) && !savedOf(Q).q.draft ? 'Edit ' : 'Create New ') + DT[Q.type]; $('nogst').checked = !Q.gstOn; $('toH').textContent = mat ? 'Supplier Information' : 'Customer Information'; $('noL').textContent = mat ? 'List No.' : inv ? 'Invoice No.' : 'Quotation No.';
   $('newL').textContent = ' ' + DT[Q.type].toLowerCase();
 }
 function fill() {
@@ -566,8 +617,8 @@ function fill() {
 let raf = 0;
 function update() {
   store();
-  const t = totals();
-  $('tot').innerHTML = [...(t.disc ? [['Sub total', t.gross], ['Less discount', t.disc]] : []), ...(t.tax.length ? [[t.disc ? 'Taxable amount' : 'Sub total', t.sub], ...t.tax] : [])].map(([k, v]) => `<div><span>${k}</span><span>${money(v)}</span></div>`).join('') + `<div class="gt"><span>Grand total</span><span>${money(t.grand)}</span></div>`;
+  const t = totals(); itemTotals();
+  $('tot').innerHTML = [...(t.disc ? [['Sub total', t.gross], ['Less discount', t.disc]] : []), ...(t.tax.length ? [[t.disc ? 'Taxable amount' : 'Sub total', t.sub], ...t.tax] : [])].map(([k, v]) => `<div><span>${k}:</span><span>${money(v)}</span></div>`).join('') + `<div class="gt"><span>Grand Total:</span><span>${money(t.grand)}</span></div><p class="aw"><b>Amount in Words:</b> <i>${esc(words(t.grand))}</i></p>`;
   $('sum').textContent = `${Q.no || ''} · ${Q.type === 'm' ? t.rows.length + ' item' + (t.rows.length === 1 ? '' : 's') : money(t.grand)}`;
   $('gwarn').hidden = !(Q.type === 'i' && gstApplies() && !String(CO.gstin || '').trim());
   cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (MD) $('pv').innerHTML = build().map(svgPage).join(''); });
@@ -578,6 +629,7 @@ $('gstc').addEventListener('input', e => { Q.gst = Math.min(100, Math.max(0, num
 $('qst').onchange = e => { Q.st = e.target.value; if (Q.st === 'acc') Q.wo ??= {date: today()}; else delete Q.wo; update(); };
 /* state code in the client's GSTIN decides CGST+SGST or IGST */
 $('cgstin').addEventListener('change', () => { const g = String(Q.cgstin || '').trim().toUpperCase(); if (/^\d{2}[A-Z0-9]{13}$/.test(g)) { Q.igst = g.slice(0, 2) !== (/^\d{2}/.exec(String(CO.gstin || '').trim())?.[0] || '32'); $('igst').checked = Q.igst; update(); } });
+$('nogst').onchange = e => { $('gstSeg').children[e.target.checked ? 1 : 0].click(); e.target.checked = !Q.gstOn; };
 $('gstSeg').onclick = e => { const g = e.target.closest('[data-g]'); if (!g) return; const on = g.dataset.g === '1'; if (on === !!Q.gstOn) return;
   if (Q.type === 'i' && savedOf(Q)) return say('GST and non-GST invoices have separate numbers. Use Copy in the invoice list to make the other kind.');
   Q.gstOn = on; if (Q.type === 'i') { Q.no = ''; Q.no = nextNumber('i'); $('no').value = Q.no; } modeUI(); update(); };
