@@ -529,8 +529,8 @@ function build() {
   T(X[4] - 3, y + 5.2, 'GRAND TOTAL', 'b', 10.5, '#fff', 'r', .08); T(X[5] - 3, y + 5.2, money(grand), 'b', 10.5, '#fff', 'r'); y += 8; close();
   const lab = 'Amount in words: ', lw = tw(lab, 's', 8.6), wl = wrap(words(grand), 182 - 6 - lw, 'i', 8.6), wh = 3.4 + wl.length * 3.9;
   R(14, y, 182, wh, null, GR); T(17, y + 4.7, lab, 's', 8.6, NAVY); wl.forEach((s, k) => T(17 + lw, y + 4.7 + k * 3.9, s, 'i', 8.6, '#2b3a50')); y += wh;
-  if (INV) { const got = receivedOn(Q); if (got || !Q.gstOn) { if (y + 13.2 > LIM) page();
-    for (const [k, v] of [['Amount received', got], ['Balance amount', r2(grand - got)]]) { R(14, y, 182, 6.6, null, GR); T(X[4] - 3, y + 4.5, k, 's', 9.6, '#2b3a50', 'r'); T(X[5] - 3, y + 4.5, money(v), 's', 9.6, k[0] === 'B' ? NAVY : '#1b2433', 'r'); y += 6.6; } } }
+  if (INV) { const got = receivedOn(Q); if (got > 0) { if (y + 6.6 > LIM) page();
+    for (const [k, v] of [['Amount received', got]]) { R(14, y, 182, 6.6, null, GR); T(X[4] - 3, y + 4.5, k, 's', 9.6, '#2b3a50', 'r'); T(X[5] - 3, y + 4.5, money(v), 's', 9.6, k[0] === 'B' ? NAVY : '#1b2433', 'r'); y += 6.6; } } }
   }
   const boxHead = title => { const y0 = y; R(14, y, 182, 6.5, NAVY, null, 0, 1.5); R(14, y + 3, 182, 3.5, NAVY); R(14, y + 6.5, 182, .8, RED); T(18, y + 4.4, title, 'b', 8.4, '#fff', 'l', .2); y += 7.3 + 2; return y0; };
   // bank details (invoices)
@@ -718,7 +718,7 @@ function doneForm(w) { form('Work completed', [{t: 'html', k: 'x', html: `<div c
   if (v.amt > 0 && !v.pm) { $('f_pm').focus(); say('Choose how it was received.'); return false; }
   if (v.amt > w.bal && !confirm(`${money(v.amt)} is more than the balance ${money(w.bal)}. Save it?`)) return false;
   if (!convert('i', w.s.q)) return false; Q.date = v.date || today(); if (v.amt > 0) { Q.rcv = String(v.amt); Q.rcvm = v.pm; } fill();
-  if (issue()) { go('wone'); say(`Invoice ${Q.no} made.`); } else go('make'); }, {btn: 'Make invoice'}); }
+  if (issue()) { go('wone'); say(`Invoice ${Q.no} made. You can send it from here.`); } else go('make'); }, {btn: 'Make invoice'}); }
 function saveCurrent(final = false) {
   let i = SAVED.findIndex(s => key(s.q) === key(Q));
   if (i >= 0 && uidOf(SAVED[i].q) !== uidOf(Q)) {
@@ -1252,7 +1252,7 @@ const SCREENS = {
     return `${head(q.to || 'Work order', ['go:wo', 'Work orders'], pill(w.done ? 'Completed' : 'Running'))}<p class="note" style="color:var(--mute);margin:-8px 0 12px">Quotation ${esc(q.no)}${w.inv ? ` · Invoice ${esc(w.inv.q.no)}` : ''}</p>
     <ol class="stp">${step(1, 'Approved', dmy(q.wo.date))}${step(w.got > 0, 'Advance', w.got > 0 ? 'Received' : '')}${step(w.done, 'Completed', w.done ? dmy(w.inv.q.date) : '')}${step(w.done && w.bal <= 0, 'Paid', '')}</ol>
     ${tiles('c', {dr: w.total, cr: w.got, bal: w.bal})}
-    <div class="sbtn">${w.done ? (w.bal > 0 ? btn('wpay:', 'Payment received', 'grn w') : '') + btn('row:doc|' + uidOf(w.inv.q), 'Open invoice') + btn('open:' + ckey(w.inv.q.to), 'Ledger') : btn('wadv:', w.pays.length ? '+ Payment received' : '+ Advance received', 'grn w') + btn('wdone:', 'Work completed', 'pri w') + btn('row:doc|' + w.u, 'Open quotation', 'w')}</div>
+    <div class="sbtn">${w.done ? btn('wsend:share', 'Send invoice on WhatsApp', 'wa w') + btn('wsend:pdf', 'Invoice PDF') + btn('wsend:printB', 'Print invoice') + (w.bal > 0 ? btn('wpay:', 'Payment received', 'grn w') : '') + btn('row:doc|' + uidOf(w.inv.q), 'Open invoice') + btn('open:' + ckey(w.inv.q.to), 'Ledger') : btn('wadv:', w.pays.length ? '+ Payment received' : '+ Advance received', 'grn w') + btn('wdone:', 'Work completed', 'pri w') + btn('row:doc|' + w.u, 'Open quotation', 'w')}</div>
     ${w.pays.length ? `<h3 class="mh" style="margin-bottom:10px">Payments</h3>${listCard(w.pays.map(p => item('row:pay|' + p.id, esc(MN(p.mode)), dmy(p.date), rs(num(p.amt)), 'pos')))}` : ''}${!w.done && isAdmin() ? `<p style="margin:0;text-align:center">${btn('wundo:', 'Undo approval', 'x')}</p>` : ''}`; },
   home() {
     const P = period(), c = owed('c'), s = owed('s');
@@ -1292,6 +1292,7 @@ const need = () => { if (!SB || !USER || !navigator.onLine) { say('This needs th
 const ACT = {
   go(v) { LQ = ''; go(v); if (v === 'users') loadUsers(); if (v === 'log') { LOGROWS = []; loadLog(); } }, back() { LCUR = ''; go('led'); }, bar(t) { $('tip').textContent = t; }, side(s) { LSIDE = s; LQ = ''; draw(); }, goled(s) { LSIDE = s; LCUR = ''; go('led'); }, open(k) { if (SCR === 'wone') LSIDE = 'c'; LCUR = k; LQ = ''; go('led'); },
   per(k) { PERIOD.v.k = k; draw(); }, wseg(k) { WSEG = k; draw(); }, wopen(u) { KCUR = u; go('wone'); }, wadv() { const w = WOS().find(x => x.u === KCUR); if (w) advForm(w); }, wdone() { const w = WOS().find(x => x.u === KCUR); if (w) doneForm(w); },
+  wsend(id) { const w = WOS().find(x => x.u === KCUR); if (w?.inv) quick(w.inv, id); },
   wpay() { const w = WOS().find(x => x.u === KCUR); if (w?.inv) payForm('c', w.inv.q.to, w.inv.q.no); },
   wundo() { const w = WOS().find(x => x.u === KCUR); if (!w || w.done || !confirm(`Undo the approval of ${w.s.q.no}?${w.pays.length ? "\n\nThe advance already received stays in the customer's ledger." : ''}`)) return; if (!leave()) return; setQuote(w.s, q => { q.st = ''; delete q.wo; }); go('wo'); }, new(t) { start(t); }, list(t) { SF = t; clearF(); go('hist'); }, lview(v) { LVIEW = v; draw(); }, cinv(n) { if (!convert('i', null)) return; const c = customers().find(x => ckey(x.to) === ckey(n)); if (c) useCustomer(c); else { Q.to = n; $('to').value = n; update(); } go('make'); }, buy(n) { buyForm(null, n); }, pay(n) { payForm('c', n); }, spay(n) { payForm('s', n); }, work(n) { workForm(n); }, note(n) { noteForm(LSIDE, n); }, party(n) { partyForm(LSIDE, n); }, pur(n) { purForm(null, n); }, exp() { expForm(); }, acc(id) { accForm(id && ACCS().find(a => a.id === id)); }, xfer() { xferForm(); }, account(id) { ACUR = id; go('account'); },
   stk(k) { stkForm(k && stock().find(s => s.k === k)); }, sone(k) { KCUR = k; go('sone'); }, smv(k) { smvForm(stock().find(s => s.k === k)); }, dsmv(id) { if (isAdmin() && confirm('Delete this stock entry?')) { delRec('smv', id); draw(); } },
