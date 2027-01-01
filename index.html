@@ -250,7 +250,7 @@ button.grn,button.blu,button.amb{font-size:14.5px;font-weight:500;min-height:40p
 </head>
 <body>
 <div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pickH"><div class="pbox"><h2 id="pickH">What are you making?</h2><p>Choose one to start.</p>
-<button type="button" data-pk="q">Quotation<small>Price offer to a customer</small></button><button type="button" data-pk="i">Invoice<small>Bill for work done</small></button><button type="button" data-pk="m">Material list<small>Order to a supplier</small></button><button type="button" data-pk="" style="min-height:44px;text-align:center;color:var(--navy)">Dashboard</button></div></div>
+<button type="button" data-pk="q">Quotation<small>Price offer to a customer</small></button><button type="button" data-pk="i">Invoice<small>Bill for work done</small></button><button type="button" data-pk="m">Material list<small>Order to a supplier</small></button><button type="button" data-pk="" style="min-height:44px;text-align:center;color:var(--navy)">Cancel</button></div></div>
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shH"><form class="sbox" id="shF" novalidate></form></div>
 <div id="toast" role="status" hidden></div>
 <div id="gate" hidden><div class="gbox"><div class="gl" id="glogo"></div><div id="gbody"></div></div></div>
@@ -837,7 +837,7 @@ $('saved').addEventListener('click', e => {
 $('pvBtn').onclick = () => { const on = document.body.classList.toggle('pvon'); $('pvBtn').textContent = on ? 'Hide preview' : 'Show preview'; if (on) setTimeout(() => $('pv').scrollIntoView({behavior: 'smooth'}), 50); };
 /* ask what is being made, so a quotation is never typed into an invoice or material list by mistake */
 function pick() { document.activeElement?.blur?.(); $('pick').hidden = false; }
-$('pick').onclick = e => { const b = e.target.closest('[data-pk]'); if (!b) return; $('pick').hidden = true; if (b.dataset.pk) start(b.dataset.pk); };
+$('pick').onclick = e => { const b = e.target.closest('[data-pk]'); if (!b && e.target !== $('pick')) return; $('pick').hidden = true; if (b?.dataset.pk) start(b.dataset.pk); };
 function start(t) { if (convert(t, null)) go('make'); }
 $('newQ').onclick = () => start(Q.type);
 $('saveB').onclick = () => { if (issue()) say(`Saved ${Q.no}.`); };
@@ -1595,7 +1595,7 @@ $('acct').addEventListener('click', e => { const d = e.target.dataset; if (!d.fi
   if (hasContent() && (!s || s.q.draft || canon(s.q) === canon(Q))) { if (!s) { saveCurrent(false); note = `Your unfinished ${Q.no} is kept as a draft in the list.`; } Q = freshQ('q', '', CO); Q.no = ''; Q.no = nextNumber('q'); Q.terms = termsFor('q'); }
   else if (s) note = `${Q.no} has changes that are not saved. Open it to save them.`;
   fill(); custList(); go('home'); mark(true); if (note) say(note);
-  pick(); cloudStart();
+  cloudStart();
   await wait();
   MD = new window.jspdf.jsPDF({unit: 'mm', format: 'a4'}); addFonts(MD);
   IMG.wm = await rasterSvg(SVGSRC.wm, 900, .05); await pics();
