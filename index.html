@@ -953,9 +953,9 @@ function parties(side) {
     let bal = 0; for (const r of c.rows) { bal = r2(bal + r.dr - r.cr); r.bal = bal; }
     c.bal = bal; c.dr = sum(c.rows, r => r.dr); c.cr = sum(c.rows, r => r.cr);
     // money goes first to the bill it was paid for, the rest to the oldest dues
-    const held = r => r.v?.wo && !r.v.inv && SAVED.some(s => uidOf(s.q) === r.v.wo && isWO(s.q)); const due = c.rows.filter(r => r.dr > 0).map(r => (r.paid = 0, r)); let pool = 0;
-    for (const r of c.rows) if (r.cr) { const t = r.link && due.find(x => x.no === r.link), use = t ? Math.min(r.cr, r2(t.dr - t.paid)) : 0; if (t) t.paid = r2(t.paid + use); if (!held(r)) pool = r2(pool + r.cr - use); }
-    for (const r of due) { const use = Math.min(pool, r2(r.dr - r.paid)); r.paid = r2(r.paid + use); pool = r2(pool - use); r.left = r2(r.dr - r.paid); r.st = r.left <= 0 ? 'Paid' : r.paid > 0 ? 'Part paid' : 'Unpaid'; }
+    const held = r => r.v?.wo && !r.v.inv && SAVED.some(s => uidOf(s.q) === r.v.wo && isWO(s.q)); const due = c.rows.filter(r => r.dr > 0).map(r => (r.paid = 0, r.al = [], r)), pool = [];
+    for (const r of c.rows) if (r.cr) { const t = r.link && due.find(x => x.no === r.link), use = t ? Math.min(r.cr, r2(t.dr - t.paid)) : 0; if (use > 0) { t.paid = r2(t.paid + use); t.al.push([r, use]); } if (!held(r) && r.cr > use) pool.push([r, r2(r.cr - use)]); }
+    for (const r of due) { while (pool.length && r.paid < r.dr) { const q = pool[0], use = Math.min(q[1], r2(r.dr - r.paid)); r.paid = r2(r.paid + use); q[1] = r2(q[1] - use); r.al.push([q[0], use]); if (q[1] <= 0) pool.shift(); } r.left = r2(r.dr - r.paid); r.st = r.left <= 0 ? 'Paid' : r.paid > 0 ? 'Part paid' : 'Unpaid'; }
   }
   return m;
 }
@@ -1151,6 +1151,7 @@ function draw() {
 $('scr').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const s = b.dataset.a, i = s.indexOf(':'), f = i < 0 ? s : s.slice(0, i); ACT[f]?.(i < 0 ? '' : s.slice(i + 1), b); });
 $('scr').addEventListener('change', e => { const k = e.target.dataset.per; if (k) { const P = SCR === 'led' ? LPER : PERIOD.v; P[k] = e.target.value; if (P.k === 'custom' && !P.from && !P.to) { const d = today(); P.from = d.slice(0, 8) + '01'; P.to = d; } draw(); } });
 $('scr').addEventListener('change', e => { const k = e.target.dataset.bf; if (k) { BF[k] = e.target.value; draw(); } });
+$('scr').addEventListener('change', e => { if ('li' in e.target.dataset) { LINV = e.target.value; draw(); } });
 $('scr').addEventListener('input', e => { if (e.target.id === 'lq') { LQ = e.target.value; draw(); } });
 
 /* ---------- dashboard ---------- */
@@ -1178,7 +1179,13 @@ const typeBal = t => { const M = moves(); return sum(ACCS().filter(a => (a.type 
 
 /* ---------- ledger pages ---------- */
 const tiles = (side, c) => `<div class="lsum"><div class="lb">${side === 's' ? 'TOTAL BILLS' : 'TOTAL WORK'}<b>${rs(c.dr)}</b></div><div class="lr">${side === 's' ? 'PAID' : 'RECEIVED'}<b>${rs(c.cr)}</b></div><div class="${c.bal < 0 ? 'la' : 'ld'}">${c.bal < 0 ? 'ADVANCE' : 'PENDING'}<b>${rs(Math.abs(c.bal))}</b></div></div>`;
+/* one invoice (or bill) on its own: the invoice and the money counted against it */
+let LINV = '';
+const invRows = c => c.rows.filter(r => r.t === 'inv');
 function ledRows(c) {   // rows of the chosen period, with the balance brought forward
+  const one = LINV && invRows(c).find(r => r.uid === LINV);
+  if (one) { const m = new Map(); for (const [r, use] of one.al) m.set(r, r2((m.get(r) || 0) + use)); let b = one.dr;
+    return {rows: [{...one, bal: b}, ...[...m].sort(([x], [y]) => String(x.d).localeCompare(String(y.d)) || x.at - y.at).map(([r, u]) => ({...r, p: r.p + (u < r.cr ? ` (part of ${rs(r.cr)})` : ''), cr: u, bal: b = r2(b - u)}))], dr: one.dr, cr: one.paid, bal: one.left, P: {}, one: one.p.split(' · ')[0]}; }
   const P = period(LPER); if (!P.from && !P.to) return {rows: c.rows, dr: c.dr, cr: c.cr, bal: c.bal, P};
   const before = c.rows.filter(r => P.from && (r.ob ? !r.d || r.d < P.from : r.d < P.from)), rows = c.rows.filter(r => !before.includes(r) && (!P.to || r.d <= P.to)), bf = before.length ? before[before.length - 1].bal : 0;
   const all = before.length ? [{d: P.from, t: 'op', p: 'Balance brought forward', dr: Math.max(0, bf), cr: Math.max(0, -bf), bal: bf}, ...rows] : rows; let b = 0; for (const r of all) { b = r2(b + r.dr - r.cr); r.pb = b; }
@@ -1195,14 +1202,14 @@ function ledOne(c) {
   const S = LSIDE === 's', R = ledRows(c), x = c.rec || {}, work = !S && c.rows.some(r => r.src === 'pay' && r.t === 'op'), inv = c.rows.some(r => r.t === 'inv');
   return `${head(c.name, ['back', S ? 'Suppliers' : 'Customers'], btn('party:' + c.name, 'Edit', 'x nav'))}
   <p class="note" style="color:var(--mute);margin:-6px 0 12px">${[x.person, c.phone, c.gstin && 'GSTIN ' + c.gstin].filter(Boolean).map(esc).join(' · ')}</p>
-  ${tiles(LSIDE, c)}${work && inv && !S ? '<p class="warn" style="margin:0 0 10px;font-size:14px">This customer has both work amounts and invoices. If they are for the same job, delete the work amount so it is not counted twice.</p>' : ''}
+  ${tiles(LSIDE, R.one && LVIEW === 'l' ? R : c)}${work && inv && !S ? '<p class="warn" style="margin:0 0 10px;font-size:14px">This customer has both work amounts and invoices. If they are for the same job, delete the work amount so it is not counted twice.</p>' : ''}
   <div class="sbtn">${S ? btn('spay:' + c.name, 'Payment made', 'grn') + btn('buy:' + c.name, '+ Purchase') : btn('pay:' + c.name, 'Payment received', 'grn w') + btn('cinv:' + c.name, '+ Invoice') + btn('work:' + c.name, '+ Work amount')}</div>
   ${S ? '' : `<div class="seg sm"><button type="button" data-a="lview:l" aria-pressed="${LVIEW === 'l'}">Ledger</button><button type="button" data-a="lview:i" aria-pressed="${LVIEW === 'i'}">Invoices</button></div>`}
   ${!S && LVIEW === 'i' ? listCard(c.rows.filter(r => r.t === 'inv').reverse().map(r => item('row:doc|' + r.uid, `${esc(r.no)} ${pill(r.st)}`, dmy(r.d) + (r.left > 0 && r.paid > 0 ? ` · pending ${rs(r.left)}` : ''), rs(r.dr)))) : `
-  <div style="overflow-x:auto"><table class="lt2"><thead><tr><th>Date · particulars</th><th class="n">Amount</th><th class="n">Balance</th></tr></thead><tbody>${R.rows.map(r => `<tr class="${r.t === 'note' ? r.dr ? 'inv' : 'pay' : r.t}"${r.src || r.t === 'inv' ? ` data-a="row:${esc((r.src || 'doc') + '|' + (r.id || r.uid))}" style="cursor:pointer"` : ''}><td><b>${dmy(r.d)}</b><br>${esc(r.p)} ${r.t === 'inv' ? pill(r.st) : ''}</td><td class="n ${r.dr ? 'cr' : 'cg'}">${r.dr ? '+ ' + rs(r.dr) : '− ' + rs(r.cr)}</td><td class="n ${r.bal > 0 ? 'cr' : r.bal < 0 ? 'cb' : 'cg'}">${rs(Math.abs(r.bal))}${r.bal < 0 ? ' adv' : ''}</td></tr>`).join('') || '<tr><td colspan="3" style="color:var(--mute)">No entries in this period.</td></tr>'}</tbody></table></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px">${btn('stmt:wa', 'WhatsApp', 'wa')}${btn('stmt:any', 'PDF')}${btn('stmt:print', 'Print')}</div><details class="dts"${LPER.k === 'all' ? '' : ' open'}><summary>Choose dates</summary>${perBar(LPER)}</details>`}`;
+  ${invRows(c).length > 1 ? `<label style="margin-bottom:10px">Ledger for<select data-li><option value="">All together</option>${invRows(c).map(r => `<option value="${esc(r.uid)}"${r.uid === LINV ? ' selected' : ''}>${esc(r.p.split(' · ')[0])} · ${dmy(r.d)} · ${rs(r.dr)} · ${r.st}</option>`).join('')}</select></label>` : ''}<div style="overflow-x:auto"><table class="lt2"><thead><tr><th>Date · particulars</th><th class="n">Amount</th><th class="n">Balance</th></tr></thead><tbody>${R.rows.map(r => `<tr class="${r.t === 'note' ? r.dr ? 'inv' : 'pay' : r.t}"${r.src || r.t === 'inv' ? ` data-a="row:${esc((r.src || 'doc') + '|' + (r.id || r.uid))}" style="cursor:pointer"` : ''}><td><b>${dmy(r.d)}</b><br>${esc(r.p)} ${r.t === 'inv' ? pill(r.st) : ''}</td><td class="n ${r.dr ? 'cr' : 'cg'}">${r.dr ? '+ ' + rs(r.dr) : '− ' + rs(r.cr)}</td><td class="n ${r.bal > 0 ? 'cr' : r.bal < 0 ? 'cb' : 'cg'}">${rs(Math.abs(r.bal))}${r.bal < 0 ? ' adv' : ''}</td></tr>`).join('') || '<tr><td colspan="3" style="color:var(--mute)">No entries in this period.</td></tr>'}</tbody></table></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px">${btn('stmt:wa', 'WhatsApp', 'wa')}${btn('stmt:any', 'PDF')}${btn('stmt:print', 'Print')}</div>${R.one ? '' : `<details class="dts"${LPER.k === 'all' ? '' : ' open'}><summary>Choose dates</summary>${perBar(LPER)}</details>`}`}`;
 }
-function openParty(side, name, no) { LSIDE = side; LCUR = ckey(name); go('led'); if (no) payForm(side, name, no); }
+function openParty(side, name, no) { LINV = ''; LVIEW = 'l'; LSIDE = side; LCUR = ckey(name); go('led'); if (no) payForm(side, name, no); }
 function workForm(name, old) { form(old ? 'Edit work amount' : 'Total work amount', [{k: 'amt', l: 'Work amount (₹)', t: 'num', v: old?.amt || '', req: 1, half: 1}, DATE(old?.date), {k: 'note', l: 'Work (optional)', v: old?.note, ph: 'e.g. Meter panel'}, !old && {k: 'adv', l: 'Advance received (₹)', t: 'num', ph: '0', half: 1}, !old && {k: 'pm', l: 'Received by', t: 'sel', raw: payOpts(''), half: 1}, {t: 'html', html: '<p class="note" style="color:var(--mute);margin:0">Use this for work without an invoice. It counts as a non-GST sale.</p>'}],
   v => { putPay({...(old || {k: 'open', mode: '', inv: ''}), to: old?.to || name, date: v.date, amt: v.amt, note: v.note}); if (v.adv > 0) putPay({k: 'pay', to: name, date: v.date, amt: v.adv, ...unpay(v.pm), inv: '', note: 'Advance', vno: nextV('RV'), at: Date.now() + 1}); say('Saved.'); }, {del: old ? () => delPay(old.id) : null}); }
 
@@ -1290,7 +1297,7 @@ const logName = r => { const d = (r.new_data || r.old_data || {}), x = d.data ||
 /* ---------- what the buttons do ---------- */
 const need = () => { if (!SB || !USER || !navigator.onLine) { say('This needs the internet.'); return false; } return true; };
 const ACT = {
-  go(v) { LQ = ''; go(v); if (v === 'users') loadUsers(); if (v === 'log') { LOGROWS = []; loadLog(); } }, back() { LCUR = ''; go('led'); }, bar(t) { $('tip').textContent = t; }, side(s) { LSIDE = s; LQ = ''; draw(); }, goled(s) { LSIDE = s; LCUR = ''; go('led'); }, open(k) { if (SCR === 'wone') LSIDE = 'c'; LCUR = k; LQ = ''; go('led'); },
+  go(v) { LQ = ''; go(v); if (v === 'users') loadUsers(); if (v === 'log') { LOGROWS = []; loadLog(); } }, back() { LCUR = ''; go('led'); }, bar(t) { $('tip').textContent = t; }, side(s) { LSIDE = s; LQ = ''; draw(); }, goled(s) { LSIDE = s; LCUR = ''; go('led'); }, open(k) { if (SCR === 'wone') LSIDE = 'c'; LCUR = k; LQ = ''; LINV = ''; go('led'); },
   per(k) { PERIOD.v.k = k; draw(); }, wseg(k) { WSEG = k; draw(); }, wopen(u) { KCUR = u; go('wone'); }, wadv() { const w = WOS().find(x => x.u === KCUR); if (w) advForm(w); }, wdone() { const w = WOS().find(x => x.u === KCUR); if (w) doneForm(w); },
   wsend(id) { const w = WOS().find(x => x.u === KCUR); if (w?.inv) quick(w.inv, id); },
   wpay() { const w = WOS().find(x => x.u === KCUR); if (w?.inv) payForm('c', w.inv.q.to, w.inv.q.no); },
@@ -1307,7 +1314,7 @@ const ACT = {
   bdel(id) { if (isAdmin() && REC.xfer?.[id] && confirm('Delete this transaction?')) { delRec('xfer', id); draw(); say('Deleted.'); } },
   mv(id) { const [k, i] = id.split(':'); ACT.row({p: 'pay', s: 'spay', e: 'exp', x: 'xfer'}[k] + '|' + i); },
   tick(id, el) { putRec('rec', {id: ACUR + '|' + id, on: el.checked}); draw(); },
-  rep(k) { RCUR = k; go('rone'); }, stmt(m) { const c = parties(LSIDE).get(LCUR); if (!c || !ready()) return; const R = ledRows(c); sendFile(ledgerPdf({...c, billed: R.dr, got: R.cr, bal: R.bal, period: R.P.from || R.P.to ? R.P.label : ''}, R.rows, LSIDE === 's').output('blob'), `Statement_${slug(c.name)}_${today()}.pdf`, m); },
+  rep(k) { RCUR = k; go('rone'); }, stmt(m) { const c = parties(LSIDE).get(LCUR); if (!c || !ready()) return; const R = ledRows(c); sendFile(ledgerPdf({...c, billed: R.dr, got: R.cr, bal: R.bal, one: R.one, period: R.P.from || R.P.to ? R.P.label : ''}, R.rows, LSIDE === 's').output('blob'), `Statement_${slug(c.name)}${R.one ? '_' + slug(R.one) : ''}_${today()}.pdf`, m); },
   rfile(k) { const r = report(RCUR), n = `${slug(r.title)}_${today()}`; if (k === 'xlsx') return sendFile(xlsx([r]), n + '.xlsx', 'any'); if (ready()) sendFile(tablePdf(r).output('blob'), n + '.pdf', k === 'print' ? 'print' : 'any'); },
   adduser() { form('Add user', [{k: 'email', l: 'E-mail', req: 1}, {k: 'role', l: 'Role', t: 'sel', o: [['accountant', 'Accountant'], ['admin', 'Admin']]}], async v => { if (!need()) return false; const {error} = await SB.from('members').insert({email: v.email.toLowerCase(), role: v.role}); if (error) throw error; await loadUsers(); say('Added.'); }); },
   user(e) { const u = USERS.find(x => x.email === e); form(e, [{k: 'role', l: 'Role', t: 'sel', v: u.role, o: [['accountant', 'Accountant'], ['admin', 'Admin']]}], async v => { if (!need()) return false; const {error} = await SB.from('members').update({role: v.role}).eq('email', e); if (error) throw error; await loadUsers(); say('Saved.'); }, {ask: `Remove ${e}? They will not be able to open the app's data.`, del: e === USER?.email ? null : async () => { const {error} = await SB.from('members').delete().eq('email', e); if (error) say(error.message); loadUsers(); }}); },
@@ -1416,10 +1423,11 @@ function ledgerPdf(c, rows, sup) {
   };
   head(); let y = 40;
   T(14, y, sup ? 'Supplier' : 'To', 's', 8, '#6b7280'); T(196, y, c.period || `Date: ${dmy(today())}`, 'm', 9, '#1b2433', 'right');
+  if (c.one) T(196, y + 6, c.one, 'b', 11, NAVY, 'right');
   T(14, y + 6, c.name, 'b', 12, NAVY); let ay = y + 11;
   for (const l of String(c.addr || '').split('\n').filter(Boolean).slice(0, 3)) { T(14, ay, l, 'r', 9, '#1b2433'); ay += 4.5; }
   y = Math.max(ay, y + 12) + 2;
-  const box = [[sup ? 'TOTAL BILLS' : 'TOTAL WORK AMOUNT', c.billed, NAVY], [sup ? 'PAID' : 'RECEIVED', c.got, GRN], c.bal < 0 ? ['ADVANCE', -c.bal, ADV] : ['BALANCE', c.bal, RED]];
+  const box = [[c.one ? (sup ? 'BILL AMOUNT' : 'INVOICE AMOUNT') : sup ? 'TOTAL BILLS' : 'TOTAL WORK AMOUNT', c.billed, NAVY], [sup ? 'PAID' : 'RECEIVED', c.got, GRN], c.bal < 0 ? ['ADVANCE', -c.bal, ADV] : ['BALANCE', c.bal, RED]];
   box.forEach(([l, v, col], i) => { const x = 14 + i * 61.3; doc.setFillColor(col); doc.roundedRect(x, y, 59, 17, 2, 2, 'F'); T(x + 4, y + 6, l, 's', 7.5, '#ffffff'); T(x + 4, y + 13, money(v), 'b', 12.5, '#ffffff'); });
   y += 25;
   const X = [14, 36, 120, 146, 172, 196];   // date | particulars | billed | received | balance
