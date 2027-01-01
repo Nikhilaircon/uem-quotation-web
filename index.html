@@ -246,6 +246,7 @@ button.grn,button.blu,button.amb{font-size:14.5px;font-weight:500;min-height:40p
 .bt{border:1px solid var(--line);border-radius:8px;padding:11px 12px 4px}.bt.ob{background:#fffbeb;border-color:#fde68a}.bt .ht b{font-size:14px;font-weight:600;overflow-wrap:anywhere}.bt .ht small{font-size:12px}.bt .ha b{white-space:nowrap}.bt .pos{color:#15803d}.bt .neg{color:#b91c1c}
 .bh{display:flex;justify-content:space-between;align-items:center}.bh>span{display:flex;margin-right:-10px}.tk{display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;font:500 13px UI;color:#4b5563}.tk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tk[aria-pressed=true]{color:#15803d}
 .emp{text-align:center;color:var(--mute);margin:0;padding:34px 0}.emp svg{display:block;width:46px;height:46px;margin:0 auto 10px;fill:none;stroke:#cbd5e1;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}label[hidden]{display:none!important}
+.qh{margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:9px 12px;font-size:13px;color:#1e3a8a}.qh .x{margin-top:6px;display:block;background:#fff}.qh[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -267,6 +268,7 @@ button.grn,button.blu,button.amb{font-size:14.5px;font-weight:500;min-height:40p
   <section class="card vw v-make"><h2 id="mkH">Quotation</h2>
     <div class="seg" id="tySeg" role="group" aria-label="Document type"><button type="button" data-ty="q">Quotation</button><button type="button" data-ty="i">Invoice</button><button type="button" data-ty="m">Materials</button></div>
     <div class="seg" id="gstSeg" hidden><button type="button" data-g="1">With GST</button><button type="button" data-g="0">Without GST</button></div>
+    <div class="ionly" style="margin-bottom:12px"><label>From Quotation (optional)<select id="qfrom"></select></label><div id="qhint" class="qh" hidden></div></div>
     <div class="nom chks"><label class="chk"><input id="nogst" type="checkbox"> Without GST</label><label class="chk gonly"><input id="igst" type="checkbox"> <span id="igL">IGST (18%)</span></label></div>
     <div class="g">
       <label><span id="noL">Quotation No.</span><input id="no"></label>
@@ -650,6 +652,7 @@ function update() {
   $('tot').innerHTML = [...(t.disc ? [['Sub total', t.gross], ['Less discount', t.disc]] : []), ...(t.tax.length ? [[t.disc ? 'Taxable amount' : 'Sub total', t.sub], ...t.tax] : [])].map(([k, v]) => `<div><span>${k}:</span><span>${money(v)}</span></div>`).join('') + `<div class="gt"><span>Grand Total:</span><span>${money(t.grand)}</span></div><p class="aw"><b>Amount in Words:</b> <i>${esc(words(t.grand))}</i></p>`;
   $('sum').textContent = `${Q.no || ''} · ${Q.type === 'm' ? t.rows.length + ' item' + (t.rows.length === 1 ? '' : 's') : money(t.grand)}`;
   $('gwarn').hidden = !(Q.type === 'i' && gstApplies() && !String(CO.gstin || '').trim());
+  qfUI();
   cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (MD) $('pv').innerHTML = build().map(svgPage).join(''); });
 }
 for (const k of QF) $(k).addEventListener('input', e => { Q[k] = e.target.value; if (k === 'terms' && !CO['t' + Q.type]) TL[Q.type] = e.target.value; update(); });
@@ -738,7 +741,7 @@ function saveCurrent(final = false) {
       if (!live || uidOf(live.q) === u) { if (qs.q.st !== 'acc' || qs.q.wo?.inv !== u) { qs.q.st = 'acc'; qs.q.wo = {date: Q.date, ...qs.q.wo, inv: u, done: Q.date}; cloud.push(qs); }
         for (const p of PAY) if (p.wo === uidOf(qs.q) && p.inv !== Q.no) { p.inv = Q.no; p.to = Q.to.trim(); putPay(p); } } }
   }
-  store(); savedList(); cloud.push(rec); $('no').readOnly = true; return true;
+  store(); savedList(); cloud.push(rec); $('no').readOnly = true; qfUI(); return true;
 }
 /* before the form is replaced: keep new work as a draft, ask about changes to an issued document */
 function leave() {
@@ -838,6 +841,26 @@ $('pvBtn').onclick = () => { const on = document.body.classList.toggle('pvon'); 
 /* ask what is being made, so a quotation is never typed into an invoice or material list by mistake */
 function pick() { document.activeElement?.blur?.(); $('pick').hidden = false; }
 $('pick').onclick = e => { const b = e.target.closest('[data-pk]'); if (!b && e.target !== $('pick')) return; $('pick').hidden = true; if (b?.dataset.pk) start(b.dataset.pk); };
+/* an invoice can be tied to its quotation: items come across and the advance counts in this invoice */
+function qfUI() {
+  if (Q.type !== 'i') return; const me = uidOf(Q), sv = savedOf(Q), k = ckey(Q.to), W = WOS(), ref = String(Q.ref || '').trim(), adv = q => W.find(w => w.u === uidOf(q))?.got || 0;
+  const L = SAVED.filter(s => kindOf(s.q.type) === 'q' && (s.q.no === ref || (issued(s) && s.q.st !== 'rej' && !SAVED.some(x => kindOf(x.q.type) === 'i' && issued(x) && x.q.ref === s.q.no && uidOf(x.q) !== me)))), rank = s => (k && ckey(s.q.to) === k ? 0 : 2) + (isWO(s.q) ? 0 : 1);
+  const h = `<option value="">No quotation</option>${L.map((s, i) => [s, i]).sort(([a, i], [b, j]) => rank(a) - rank(b) || i - j).map(([s]) => `<option value="${esc(s.q.no)}">${esc(s.q.no)} · ${esc(s.q.to || 'No name')} · ${rs(s.grand)}${adv(s.q) ? ` · Advance ${rs(adv(s.q))}` : ''}</option>`).join('')}${ref && !L.some(s => s.q.no === ref) ? `<option value="${esc(ref)}">${esc(ref)}</option>` : ''}`;
+  const el = $('qfrom'); if (el._h !== h) { el.innerHTML = h; el._h = h; } el.value = ref; el.disabled = !!(sv && !sv.q.draft && sv.q.ref);
+  const on = ref && L.find(s => s.q.no === ref), a = on ? adv(on.q) : 0, tip = !ref && k && W.find(w => !w.done && ckey(w.s.q.to) === k && L.includes(w.s)), H = a && !(sv && !sv.q.draft) ? `Advance ${rs(a)} is already received and will count in this invoice. Do not type it again.` : tip ? `${esc(tip.s.q.no)} is approved for this customer${tip.got ? `, advance ${rs(tip.got)} received` : ''}. <button type="button" class="x nv" data-qf="${esc(tip.s.q.no)}">Use ${esc(tip.s.q.no)}</button>` : '';
+  const q = $('qhint'); q.hidden = !H; if (q._h !== H) { q.innerHTML = H; q._h = H; }
+}
+function fromQuote(no) {
+  const s = no && SAVED.find(x => kindOf(x.q.type) === 'q' && x.q.no === no); if (!s) { Q.ref = ''; $('ref').value = ''; return update(); }
+  const typed = (Q.items || []).some(it => String(it.n || '').trim() || num(it.p)), same = ckey(s.q.to) === ckey(Q.to);
+  if (!typed || confirm(`Bring the customer and items from ${no}? They replace what is typed here.${same ? ' Cancel keeps your items and only links the quotation.' : ''}`)) {
+    const keep = {}; for (const k of ['uid', 'no', 'date', 'type', 'draft', 'rcv', 'rcvm', 'terms']) if (k in Q) keep[k] = Q[k];
+    const c = norm(JSON.parse(JSON.stringify(s.q))); delete c.wo; delete c.draft; Q = {...Q, ...c, ...keep, st: '', ref: no}; fill(); return say(`Filled from ${no}.`); }
+  if (!same) { update(); return say(`${no} is for ${s.q.to}. Change the customer name to link it.`); }
+  Q.ref = no; $('ref').value = no; update(); say(`Linked to ${no}.`);
+}
+$('qfrom').onchange = e => fromQuote(e.target.value);
+$('qhint').onclick = e => { const b = e.target.closest('[data-qf]'); if (b) fromQuote(b.dataset.qf); };
 function start(t) { if (convert(t, null)) go('make'); }
 $('newQ').onclick = () => start(Q.type);
 $('saveB').onclick = () => { if (issue()) say(`Saved ${Q.no}.`); };
